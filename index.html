@@ -43,10 +43,10 @@
       --text-muted: #C2B8AA;
       --text-dim: #8D8071;
 
-      /* Prestigious Old-Money University Font Pairing */
-      --font-display: "Bodoni Moda", "Didot", "Bodoni MT", Georgia, serif;
-      --font-editorial: "EB Garamond", "Garamond", "Palatino Linotype", Georgia, serif;
-      --font-ui: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      /* Strictly 3 Fonts: Bodoni Moda · EB Garamond · Plus Jakarta Sans */
+      --font-display: "Bodoni Moda", serif;
+      --font-editorial: "EB Garamond", serif;
+      --font-ui: "Plus Jakarta Sans", sans-serif;
 
       --ease-lux: cubic-bezier(0.22, 1, 0.36, 1);
       --ease-spring: cubic-bezier(0.18, 1.25, 0.32, 1);
@@ -63,7 +63,7 @@
 
     html {
       font-size: 16px;
-      scroll-behavior: smooth;
+      background-color: #060103;
       -webkit-font-smoothing: antialiased;
       -moz-osx-font-smoothing: grayscale;
     }
@@ -73,13 +73,12 @@
       min-height: 100dvh;
       font-family: var(--font-editorial);
       color: var(--text-body);
-      background-color: var(--black);
+      background-color: #060103;
       overflow-x: hidden;
       line-height: 1.72;
     }
 
-    body.lock-active,
-    body.modal-open {
+    body.lock-active {
       overflow: hidden;
     }
 
@@ -94,6 +93,8 @@
       background: none;
       touch-action: manipulation;
       -webkit-tap-highlight-color: transparent;
+      -webkit-user-select: none;
+      user-select: none;
     }
 
     button:focus-visible,
@@ -115,17 +116,6 @@
       background: transparent;
     }
 
-    /* Fine linen-paper ambient texture */
-    .grain-overlay {
-      pointer-events: none;
-      position: fixed;
-      inset: 0;
-      z-index: 1;
-      opacity: 0.038;
-      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.88' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
-      background-size: 180px 180px;
-    }
-
     /* =====================================================================
        VIEW 1: LOCKSCREEN WITH GMAIL NOTIFICATION POP-UP
        ===================================================================== */
@@ -139,10 +129,9 @@
       justify-content: space-between;
       padding: max(14px, env(safe-area-inset-top)) 20px max(24px, env(safe-area-inset-bottom));
       background:
-        radial-gradient(ellipse 84% 56% at 50% -4%, rgba(117, 10, 40, 0.72) 0%, rgba(86, 6, 29, 0.44) 38%, transparent 72%),
-        radial-gradient(ellipse 68% 46% at 14% 106%, rgba(86, 6, 29, 0.6) 0%, transparent 62%),
-        radial-gradient(ellipse 62% 44% at 88% 92%, rgba(77, 51, 24, 0.3) 0%, transparent 62%),
-        linear-gradient(172deg, #21020A 0%, #000000 44%, #000000 72%, #24020C 100%);
+        radial-gradient(ellipse 110% 62% at 50% 108%, rgba(86, 6, 29, 0.68) 0%, rgba(42, 3, 14, 0.36) 44%, transparent 78%),
+        radial-gradient(ellipse 90% 48% at 50% -8%, rgba(86, 6, 29, 0.42) 0%, transparent 70%),
+        linear-gradient(180deg, #160207 0%, #080103 48%, #020001 100%);
       color: var(--text-bright);
       transition: opacity 0.65s var(--ease-lux), transform 0.75s var(--ease-lux), visibility 0.65s;
       overflow-y: auto;
@@ -163,14 +152,8 @@
       content: "";
       position: absolute;
       inset: 0;
-      background: linear-gradient(125deg, transparent 26%, rgba(197, 160, 89, 0.05) 46%, rgba(117, 10, 40, 0.14) 54%, transparent 70%);
+      background: radial-gradient(circle at 50% 34%, rgba(117, 10, 40, 0.12) 0%, transparent 60%);
       pointer-events: none;
-      animation: silkSweep 9s ease-in-out infinite alternate;
-    }
-
-    @keyframes silkSweep {
-      0% { transform: translateX(-8%) translateY(-4%); opacity: 0.4; }
-      100% { transform: translateX(8%) translateY(4%); opacity: 0.88; }
     }
 
     .ls-statusbar {
@@ -189,7 +172,7 @@
     }
 
     .ls-carrier {
-      font-family: -apple-system, BlinkMacSystemFont, var(--font-ui);
+      font-family: var(--font-ui);
       font-size: 13px;
       font-weight: 500;
       letter-spacing: 0.01em;
@@ -234,24 +217,24 @@
     }
 
     .ls-date {
-      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", var(--font-ui);
-      font-size: clamp(1.02rem, 2.5vw, 1.18rem);
+      font-family: var(--font-ui);
+      font-size: clamp(0.98rem, 2.3vw, 1.12rem);
       font-weight: 500;
-      letter-spacing: -0.01em;
-      color: rgba(255, 255, 255, 0.9);
-      margin-bottom: 2px;
+      letter-spacing: 0.01em;
+      color: rgba(255, 250, 245, 0.82);
+      margin-bottom: 4px;
     }
 
     .ls-clock {
-      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", var(--font-ui);
-      font-size: clamp(4.7rem, 17vw, 6.3rem);
-      font-weight: 300;
+      font-family: var(--font-ui);
+      font-size: clamp(4.5rem, 17.5vw, 6.1rem);
+      font-weight: 200;
       line-height: 0.98;
-      letter-spacing: -0.03em;
+      letter-spacing: -0.035em;
       font-variant-numeric: tabular-nums;
-      color: rgba(255, 255, 255, 0.96);
-      text-shadow: 0 8px 32px rgba(0, 0, 0, 0.48);
-      margin-bottom: clamp(28px, 5.5vh, 52px);
+      color: rgba(255, 252, 248, 0.95);
+      text-shadow: 0 4px 24px rgba(0, 0, 0, 0.36);
+      margin-bottom: clamp(32px, 6vh, 56px);
     }
 
     /* Gmail Notification Card */
@@ -263,27 +246,7 @@
     }
 
     .ls-notif-back {
-      position: absolute;
-      left: 16px;
-      right: 16px;
-      bottom: 6px;
-      height: 36px;
-      border-radius: 18px;
-      background: rgba(86, 6, 29, 0.32);
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
-      border: 1px solid rgba(197, 160, 89, 0.2);
-      opacity: 0;
-      visibility: hidden;
-      pointer-events: none;
-      transform: translateY(-20px) scale(0.92);
-      transition: opacity 0.55s var(--ease-lux) 0.14s, transform 0.65s var(--ease-spring) 0.14s, visibility 0.55s;
-    }
-
-    .ls-notif-stage.is-popped .ls-notif-back {
-      opacity: 0.85;
-      visibility: visible;
-      transform: translateY(0) scale(1);
+      display: none;
     }
 
     .gmail-notif {
@@ -291,73 +254,57 @@
       z-index: 2;
       display: flex;
       align-items: center;
-      gap: 14px;
+      gap: 13px;
       width: 100%;
       text-align: left;
-      padding: 16px 17px;
-      border-radius: 20px;
-      background: linear-gradient(150deg, rgba(22, 5, 10, 0.95) 0%, rgba(7, 2, 4, 0.96) 100%);
-      backdrop-filter: blur(28px) saturate(150%);
-      -webkit-backdrop-filter: blur(28px) saturate(150%);
-      box-shadow: var(--shadow-notif);
-      border: 1px solid rgba(197, 160, 89, 0.32);
+      padding: 15px 16px;
+      border-radius: 22px;
+      background: rgba(24, 5, 11, 0.78);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      box-shadow: 0 18px 46px -12px rgba(0, 0, 0, 0.78);
+      border: 1px solid rgba(255, 255, 255, 0.14);
       color: var(--text-bright);
       opacity: 0;
       visibility: hidden;
       pointer-events: none;
-      transform: translateY(-48px) scale(0.9);
+      transform: translateY(-28px) scale(0.96);
       transition:
-        opacity 0.5s var(--ease-lux),
-        transform 0.72s var(--ease-spring),
-        visibility 0.5s,
-        box-shadow 0.25s var(--ease-lux);
+        opacity 0.48s var(--ease-lux),
+        transform 0.6s cubic-bezier(0.16, 1, 0.3, 1),
+        visibility 0.48s,
+        background 0.2s ease;
       overflow: hidden;
     }
 
     .ls-notif-stage.is-popped .gmail-notif {
       visibility: visible;
       pointer-events: auto;
-    }
-
-    .gmail-notif::before {
-      content: "";
-      position: absolute;
-      left: 22px;
-      right: 22px;
-      top: 0;
-      height: 2px;
-      background: linear-gradient(90deg, var(--red-main) 0%, var(--gold) 50%, var(--red-main) 100%);
-    }
-
-    .ls-notif-stage.is-popped .gmail-notif {
       opacity: 1;
       transform: translateY(0) scale(1);
     }
 
-    .ls-notif-stage.is-popped .gmail-notif:hover {
-      transform: translateY(-2px) scale(1.012);
-      box-shadow: 0 32px 76px -10px rgba(0, 0, 0, 0.94), 0 0 0 1px var(--gold), 0 0 56px -6px rgba(142, 14, 50, 0.78);
+    .ls-notif-stage.is-popped .gmail-notif:active {
+      transform: scale(0.985);
+      background: rgba(42, 7, 18, 0.88);
     }
 
-    .ls-notif-stage.is-popped .gmail-notif.pulse-once {
-      animation: notifArrivalPulse 1.15s var(--ease-lux) 0.42s 1;
-    }
-
-    @keyframes notifArrivalPulse {
-      0% { box-shadow: var(--shadow-notif); }
-      45% { box-shadow: 0 28px 72px -10px rgba(0, 0, 0, 0.94), 0 0 0 1.5px var(--gold), 0 0 60px 0 rgba(117, 10, 40, 0.85); }
-      100% { box-shadow: var(--shadow-notif); }
+    @media (hover: hover) and (pointer: fine) {
+      .ls-notif-stage.is-popped .gmail-notif:hover {
+        background: rgba(36, 6, 16, 0.86);
+        border-color: rgba(255, 255, 255, 0.22);
+      }
     }
 
     .gmail-app-icon {
       flex-shrink: 0;
-      width: 42px;
-      height: 42px;
+      width: 40px;
+      height: 40px;
       border-radius: 10px;
-      background: linear-gradient(145deg, #160409 0%, #000000 100%);
+      background: rgba(86, 6, 29, 0.48);
       display: grid;
       place-items: center;
-      border: 1px solid rgba(197, 160, 89, 0.38);
+      border: 1px solid rgba(255, 255, 255, 0.12);
     }
 
     .gmail-app-icon svg {
@@ -384,47 +331,47 @@
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      font-size: 11.5px;
-      font-weight: 600;
-      letter-spacing: 0.03em;
-      color: var(--gold-light);
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.02em;
+      color: rgba(255, 255, 255, 0.68);
     }
 
     .notif-unread-dot {
-      width: 6px;
-      height: 6px;
+      width: 5px;
+      height: 5px;
       border-radius: 50%;
-      background: var(--red-glow);
+      background: #A91B42;
       display: inline-block;
     }
 
     .notif-time {
-      font-size: 11.5px;
-      font-weight: 500;
-      color: var(--text-muted);
+      font-size: 11px;
+      font-weight: 400;
+      color: rgba(255, 255, 255, 0.52);
       font-variant-numeric: tabular-nums;
     }
 
     .notif-sender {
-      font-size: 14.5px;
-      font-weight: 700;
-      color: var(--text-bright);
-      line-height: 1.28;
+      font-size: 14px;
+      font-weight: 600;
+      color: #FFFFFF;
+      line-height: 1.3;
     }
 
     .notif-subject {
-      font-size: 13.5px;
-      font-weight: 600;
-      color: var(--gold-light);
+      font-size: 13px;
+      font-weight: 500;
+      color: rgba(245, 238, 234, 0.88);
       line-height: 1.32;
-      margin-top: 2px;
+      margin-top: 1px;
     }
 
     .notif-snippet {
-      font-size: 12.2px;
-      color: var(--text-muted);
-      line-height: 1.42;
-      margin-top: 3px;
+      font-size: 12px;
+      color: rgba(229, 223, 213, 0.62);
+      line-height: 1.38;
+      margin-top: 2px;
       display: -webkit-box;
       -webkit-line-clamp: 2;
       -webkit-box-orient: vertical;
@@ -439,15 +386,15 @@
     }
 
     .ls-open-hint {
-      margin-top: 16px;
+      margin-top: 14px;
       display: inline-flex;
       align-items: center;
-      gap: 8px;
+      gap: 6px;
       font-family: var(--font-ui);
-      font-size: 12.5px;
+      font-size: 11.5px;
       font-weight: 500;
-      letter-spacing: 0.05em;
-      color: var(--gold-light);
+      letter-spacing: 0.06em;
+      color: rgba(255, 248, 244, 0.62);
       opacity: 0;
       transform: translateY(8px);
       transition: opacity 0.6s var(--ease-lux) 0.55s, transform 0.6s var(--ease-lux) 0.55s;
@@ -479,29 +426,27 @@
     }
 
     .ls-circle-btn {
-      width: 50px;
-      height: 50px;
+      width: 48px;
+      height: 48px;
       border-radius: 50%;
-      background: rgba(255, 255, 255, 0.14);
-      backdrop-filter: blur(22px);
-      -webkit-backdrop-filter: blur(22px);
-      border: 1px solid rgba(255, 255, 255, 0.1);
-      color: rgba(255, 255, 255, 0.92);
+      background: rgba(255, 255, 255, 0.09);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      color: rgba(255, 252, 248, 0.88);
       display: grid;
       place-items: center;
-      transition: background 0.2s var(--ease-lux), transform 0.2s var(--ease-lux);
+      transition: background 0.18s ease, transform 0.18s ease;
     }
 
-    .ls-circle-btn:hover {
-      background: rgba(255, 255, 255, 0.24);
-      transform: scale(1.06);
+    .ls-circle-btn:active {
+      transform: scale(0.94);
+      background: rgba(255, 255, 255, 0.18);
     }
 
     .ls-home-bar {
-      width: 136px;
+      width: 132px;
       height: 4px;
       border-radius: 999px;
-      background: rgba(197, 160, 89, 0.52);
+      background: rgba(255, 255, 255, 0.42);
     }
 
     /* =====================================================================
@@ -513,19 +458,15 @@
       min-height: 100vh;
       min-height: 100dvh;
       background:
-        radial-gradient(ellipse 92% 48% at 50% 0%, rgba(117, 10, 40, 0.56) 0%, rgba(86, 6, 29, 0.34) 36%, transparent 68%),
-        radial-gradient(ellipse 75% 42% at 100% 78%, rgba(86, 6, 29, 0.38) 0%, transparent 66%),
-        radial-gradient(ellipse 70% 38% at 0% 48%, rgba(86, 6, 29, 0.28) 0%, transparent 64%),
-        var(--black);
+        linear-gradient(180deg, rgba(86, 6, 29, 0.34) 0px, rgba(32, 3, 12, 0.18) 280px, rgba(6, 1, 3, 0) 640px),
+        #060103;
       color: var(--text-body);
       opacity: 0;
-      transform: translateY(20px);
-      transition: opacity 0.65s var(--ease-lux) 0.12s, transform 0.7s var(--ease-lux) 0.12s;
+      transition: opacity 0.45s var(--ease-lux);
     }
 
     .email-app.is-open {
       opacity: 1;
-      transform: none;
     }
 
     .read-progress {
@@ -544,17 +485,18 @@
       position: sticky;
       top: 0;
       z-index: 60;
-      background: rgba(4, 1, 2, 0.94);
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
-      border-bottom: 1px solid var(--gold-rule);
+      background: rgba(14, 2, 6, 0.96);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(117, 10, 40, 0.56);
     }
 
     .email-toolbar-inner {
-      max-width: 940px;
+      width: 100%;
+      max-width: 100%;
       margin: 0 auto;
-      height: 58px;
-      padding: 0 18px;
+      height: 56px;
+      padding: 0 clamp(14px, 4vw, 36px);
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -645,52 +587,26 @@
       color: var(--gold);
     }
 
-    /* Main Container */
+    /* Main Container — full-bleed edge-to-edge on all devices */
     .email-shell {
-      max-width: 880px;
-      margin: 0 auto;
-      padding: 26px 18px 86px;
+      width: 100%;
+      max-width: 100%;
+      margin: 0;
+      padding: 0 0 56px;
     }
 
     /* Neat Gmail Message Header */
     .email-msg-header {
-      background: #080204;
+      width: 100%;
+      background: rgba(24, 3, 10, 0.45);
       border: none;
-      border-bottom: 1px solid rgba(86, 6, 29, 0.55);
-      padding: 26px 32px 22px;
+      border-bottom: 1px solid rgba(117, 10, 40, 0.42);
+      padding: clamp(16px, 3vw, 22px) clamp(18px, 5vw, 48px) clamp(16px, 2.5vw, 20px);
     }
 
-    .email-folder-row {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      margin-bottom: 12px;
-      font-family: var(--font-ui);
-      font-size: 11.5px;
-      color: var(--text-muted);
-    }
-
-    .email-path {
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-    }
-
-    .email-path strong {
-      color: var(--gold-light);
-      font-weight: 600;
-    }
-
-    .email-subject-line {
-      font-family: var(--font-display);
-      font-size: clamp(1.38rem, 2.8vw, 1.92rem);
-      font-weight: 500;
-      line-height: 1.24;
-      color: var(--text-bright);
-      text-wrap: balance;
-      margin-bottom: 20px;
+    .email-msg-header-inner {
+      max-width: 740px;
+      margin: 0 auto;
     }
 
     .email-sender-row {
@@ -818,86 +734,15 @@
        OFFICIAL MEMORANDUM SHEET — SHARP, NEAT, OLD-MONEY PRESTIGE
        ===================================================================== */
     .memo-sheet {
-      background: #050102;
+      background: transparent;
       border: none;
-      box-shadow: var(--shadow-sheet);
       overflow: hidden;
     }
 
-    /* Imperial Burgundy Letterhead — Clean, Rich Red & Black, Zero Extra Lines */
-    .memo-letterhead {
-      position: relative;
-      padding: clamp(50px, 7.5vw, 74px) clamp(24px, 5vw, 48px) clamp(44px, 6vw, 60px);
-      text-align: center;
-      background:
-        radial-gradient(ellipse 78% 76% at 50% 24%, rgba(138, 13, 49, 0.68) 0%, rgba(86, 6, 29, 0.96) 50%, #1F020A 100%);
-    }
-
-    .crest-wrap {
-      position: relative;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      margin-bottom: 22px;
-    }
-
-    .lh-crest-img {
-      width: clamp(96px, 19vw, 132px);
-      height: auto;
-      margin-bottom: 16px;
-      filter: drop-shadow(0 8px 22px rgba(0, 0, 0, 0.56));
-    }
-
-    .monogram-aviu {
-      font-family: var(--font-display);
-      font-size: clamp(2.35rem, 5.5vw, 3.35rem);
-      font-weight: 500;
-      letter-spacing: 0.44em;
-      line-height: 1;
-      padding-left: 0.44em;
-      color: var(--gold-pale);
-    }
-
-    .lh-university {
-      font-family: var(--font-display);
-      font-size: clamp(0.98rem, 2.3vw, 1.34rem);
-      font-weight: 500;
-      letter-spacing: 0.22em;
-      color: var(--text-bright);
-      line-height: 1.42;
-      text-wrap: balance;
-      margin-top: 10px;
-    }
-
-    .lh-office {
-      font-family: var(--font-ui);
-      font-size: clamp(0.68rem, 1.4vw, 0.78rem);
-      font-weight: 600;
-      letter-spacing: 0.28em;
-      color: var(--gold-light);
-      margin-top: 8px;
-    }
-
-    .lh-doc-title {
-      display: inline-block;
-      margin-top: 22px;
-      padding: 7px 18px;
-      background: rgba(0, 0, 0, 0.36);
-      font-family: var(--font-ui);
-      font-size: clamp(0.7rem, 1.6vw, 0.78rem);
-      font-weight: 600;
-      letter-spacing: 0.3em;
-      color: var(--gold-pale);
-      white-space: nowrap;
-    }
-
-    /* Inner Stationery Canvas */
+    /* Inner Stationery Canvas — deep black & velvet oxblood depth */
     .memo-body {
-      padding: clamp(38px, 5.5vw, 68px) clamp(24px, 6.2vw, 76px) clamp(46px, 5vw, 70px);
-      background:
-        radial-gradient(ellipse 85% 28% at 50% 0%, rgba(86, 6, 29, 0.42) 0%, transparent 72%),
-        radial-gradient(ellipse 75% 26% at 50% 100%, rgba(86, 6, 29, 0.32) 0%, transparent 72%),
-        #050102;
+      padding: clamp(28px, 4.5vw, 48px) clamp(20px, 5.8vw, 64px) clamp(40px, 5vw, 64px);
+      background: linear-gradient(180deg, transparent 0%, rgba(42, 4, 15, 0.16) 55%, rgba(86, 6, 29, 0.24) 100%);
     }
 
     .memo-prose {
@@ -907,11 +752,12 @@
 
     /* Clean TO / SUBJECT Metadata (no harsh horizontal lines) */
     .memo-heading-block {
-      padding: 20px 22px;
-      margin-bottom: 40px;
-      background: linear-gradient(135deg, rgba(86, 6, 29, 0.48) 0%, rgba(18, 3, 7, 0.9) 100%);
+      padding: 0 0 28px;
+      margin-bottom: 36px;
+      background: transparent;
+      border-bottom: 1px solid rgba(197, 160, 89, 0.22);
       display: grid;
-      grid-template-columns: 92px 1fr;
+      grid-template-columns: 88px 1fr;
       gap: 10px 18px;
       align-items: baseline;
     }
@@ -961,11 +807,10 @@
 
     .hl {
       font-weight: 600;
-      color: var(--text-bright);
-      text-decoration: underline;
-      text-decoration-color: rgba(255, 255, 255, 0.44);
-      text-decoration-thickness: 1px;
-      text-underline-offset: 4px;
+      color: #FFFFFF;
+      text-decoration: none;
+      border-bottom: 1px solid rgba(232, 207, 150, 0.34);
+      padding-bottom: 1px;
     }
 
     /* Antique gold reserved strictly for numbers, times, and rare focal details */
@@ -981,21 +826,20 @@
     }
 
     .memo-p.drop-cap::first-letter {
-      font-family: var(--font-display);
+      font-family: var(--font-editorial);
       float: left;
-      font-size: 4.1rem;
-      line-height: 0.76;
-      padding: 8px 13px 0 0;
-      color: var(--gold);
-      font-weight: 400;
+      font-size: 3.1rem;
+      line-height: 0.82;
+      padding: 4px 10px 0 0;
+      color: var(--gold-light);
+      font-weight: 500;
     }
 
-    /* Scroll Reveal */
+    /* Scroll Reveal — smooth, unmistakably visible as each section enters view */
     .reveal {
       opacity: 0;
-      transform: translateY(20px);
-      transition: opacity 0.76s var(--ease-lux), transform 0.76s var(--ease-lux);
-      will-change: opacity, transform;
+      transform: translateY(42px);
+      transition: opacity 0.9s cubic-bezier(0.16, 1, 0.3, 1), transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
     }
 
     .reveal.is-visible {
@@ -1013,84 +857,93 @@
     }
 
     .memo-sec-title {
-      font-family: var(--font-display);
-      font-size: clamp(1rem, 2.2vw, 1.24rem);
-      font-weight: 500;
-      letter-spacing: 0.1em;
-      color: var(--gold-pale);
-      line-height: 1.38;
-      margin-bottom: 24px;
+      font-family: var(--font-editorial);
+      font-size: clamp(1rem, 2.1vw, 1.18rem);
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      color: var(--gold-light);
+      line-height: 1.4;
+      margin-bottom: 22px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid rgba(117, 10, 40, 0.48);
       text-wrap: balance;
     }
 
     .memo-sec-num {
-      color: var(--gold);
-      font-style: italic;
+      color: rgba(197, 160, 89, 0.82);
+      font-weight: 500;
       margin-right: 6px;
     }
 
-    /* Clean Tonal Burgundy & Black Schedule Panels — No Extra Lines */
+    /* Clean Open Schedule Entries — Authentic Stationery Rhythm */
     .schedule-block {
-      padding: 22px 24px;
-      margin-bottom: 14px;
-      background: linear-gradient(135deg, rgba(86, 6, 29, 0.44) 0%, rgba(12, 2, 5, 0.92) 100%);
+      padding: 18px 0 22px;
+      margin-bottom: 0;
+      background: transparent;
+      border-bottom: 1px solid rgba(197, 160, 89, 0.12);
+    }
+
+    .schedule-block:first-of-type {
+      padding-top: 4px;
     }
 
     .schedule-block:last-child {
-      margin-bottom: 0;
+      border-bottom: none;
+      padding-bottom: 0;
     }
 
     .schedule-head {
       font-family: var(--font-ui);
-      font-size: 0.78rem;
+      font-size: 0.68rem;
       font-weight: 600;
       letter-spacing: 0.2em;
-      color: var(--gold);
+      color: rgba(232, 207, 150, 0.86);
       margin-bottom: 10px;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      gap: 10px;
+      gap: 8px;
     }
 
     .schedule-pipe {
-      color: rgba(197, 160, 89, 0.45);
+      color: rgba(197, 160, 89, 0.36);
       font-weight: 400;
     }
 
     .memo-list {
       list-style: none;
-      margin: 12px 0 4px;
+      margin: 12px 0 2px;
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      gap: 11px;
     }
 
     .memo-list li {
       position: relative;
       padding-left: 18px;
       font-family: var(--font-editorial);
-      font-size: clamp(1.08rem, 1.8vw, 1.2rem);
-      line-height: 1.7;
+      font-size: clamp(1.08rem, 1.8vw, 1.18rem);
+      line-height: 1.72;
       color: var(--text-body);
     }
 
     .memo-list li::before {
       content: "";
       position: absolute;
-      left: 2px;
-      top: 0.68em;
-      width: 5px;
-      height: 5px;
-      background: var(--gold);
-      transform: rotate(45deg);
+      left: 3px;
+      top: 0.72em;
+      width: 4.5px;
+      height: 4.5px;
+      border-radius: 50%;
+      background: rgba(229, 223, 213, 0.62);
     }
 
-    /* Section II: Rich Red & Black Alternating Table — Minimal Cleanliness */
+    /* Section II: Clean Architectural Hairline Ledger — Zero Zebra Stripes */
     .table-frame {
-      margin: 22px 0 18px;
+      margin: 18px 0 16px;
       overflow: hidden;
-      background: #080104;
+      background: transparent;
+      border-top: 1px solid rgba(197, 160, 89, 0.28);
     }
 
     .college-table {
@@ -1100,64 +953,66 @@
     }
 
     .college-table thead tr {
-      background: var(--red-main);
+      background: transparent;
+      border-bottom: 1px solid rgba(197, 160, 89, 0.22);
     }
 
     .college-table th {
       text-align: left;
       font-family: var(--font-ui);
-      font-size: 0.72rem;
+      font-size: 0.64rem;
       font-weight: 600;
       letter-spacing: 0.2em;
       text-transform: uppercase;
-      color: var(--gold-pale);
-      padding: 15px 18px;
+      color: rgba(232, 207, 150, 0.78);
+      padding: 13px 10px;
     }
 
     .college-table tbody tr {
-      background: rgba(8, 1, 4, 0.96);
-      transition: background 0.18s ease;
+      background: transparent;
+      border-bottom: 1px solid rgba(197, 160, 89, 0.14);
+      border-left: 2px solid transparent;
+      transition: background 0.18s ease, border-color 0.18s ease;
       cursor: pointer;
     }
 
-    .college-table tbody tr:nth-child(even) {
-      background: rgba(86, 6, 29, 0.24);
-    }
-
-    .college-table tbody tr:hover {
-      background: rgba(86, 6, 29, 0.44);
+    @media (hover: hover) and (pointer: fine) {
+      .college-table tbody tr:hover {
+        background: rgba(86, 6, 29, 0.16);
+      }
     }
 
     .college-table tbody tr.is-selected {
-      background: rgba(86, 6, 29, 0.72);
+      background: rgba(86, 6, 29, 0.42);
+      border-left-color: #A91B42;
     }
 
     .college-table td {
-      padding: 15px 18px;
+      padding: 15px 10px;
       vertical-align: top;
-      font-size: 1.08rem;
+      font-size: 1.06rem;
       line-height: 1.5;
     }
 
     .college-table td.col-name {
       font-weight: 500;
-      color: var(--text-bright);
+      color: #F5F2EC;
       width: 56%;
     }
 
     .college-table td.col-name strong {
-      color: var(--text-bright);
-      font-weight: 700;
-      letter-spacing: 0.02em;
+      color: var(--gold-light);
+      font-weight: 500;
+      letter-spacing: 0.03em;
     }
 
     .college-table td.col-resp {
-      color: var(--text-body);
+      color: rgba(229, 223, 213, 0.7);
+      font-weight: 400;
     }
 
     .college-table tbody tr.is-selected td.col-resp {
-      color: var(--gold-pale);
-      font-weight: 600;
+      color: #FFFFFF;
     }
 
     .table-hint {
@@ -1177,11 +1032,12 @@
       font-weight: 600;
     }
 
-    /* Neat Tonal Runway Subsections — No Horizontal Line Clutter */
+    /* Clean Editorial Subsections — Subtle Left Hairline */
     .sub-block {
-      padding: 20px 22px;
-      margin-bottom: 14px;
-      background: linear-gradient(135deg, rgba(16, 3, 7, 0.94) 0%, rgba(86, 6, 29, 0.34) 100%);
+      padding: 2px 0 2px 18px;
+      margin: 22px 0;
+      background: transparent;
+      border-left: 1px solid rgba(197, 160, 89, 0.3);
     }
 
     .sub-block:first-of-type {
@@ -1189,32 +1045,34 @@
     }
 
     .sub-block:last-of-type {
-      margin-bottom: 22px;
+      margin-bottom: 24px;
     }
 
     .sub-head {
       font-family: var(--font-ui);
-      font-size: 0.76rem;
+      font-size: 0.66rem;
       font-weight: 600;
       letter-spacing: 0.2em;
-      color: var(--gold);
+      color: rgba(232, 207, 150, 0.84);
       margin-bottom: 8px;
     }
 
-    /* Clean Burgundy Callout for The Vale Gazette */
+    /* Refined Editorial Pull-Quote for The Vale Gazette */
     .gazette-callout {
-      margin: 22px 0 26px;
-      padding: 26px 24px;
+      margin: 26px 0 28px;
+      padding: 24px 16px;
       text-align: center;
-      background: linear-gradient(135deg, var(--red-main) 0%, #24020C 100%);
+      background: transparent;
+      border-top: 1px solid rgba(197, 160, 89, 0.24);
+      border-bottom: 1px solid rgba(197, 160, 89, 0.24);
     }
 
     .gazette-callout p {
       font-family: var(--font-editorial);
-      font-size: clamp(1.16rem, 2.2vw, 1.32rem);
+      font-size: clamp(1.1rem, 2.1vw, 1.24rem);
       font-style: italic;
-      color: var(--text-bright);
-      line-height: 1.62;
+      color: #F5F2EC;
+      line-height: 1.65;
       margin: 0;
     }
 
@@ -1228,12 +1086,13 @@
       font-style: normal;
     }
 
-    /* Section VI: Sleek Compact Editorial Briefing Strip — Zero Bulk */
+    /* Section VI: Refined Open Hairline Briefing Strip */
     .briefing-ledger {
-      margin: 26px 0 28px;
-      padding: 20px 26px;
-      background: linear-gradient(105deg, rgba(86, 6, 29, 0.42) 0%, rgba(14, 3, 6, 0.96) 68%);
-      border-left: 2px solid var(--gold);
+      margin: 24px 0 26px;
+      padding: 20px 4px;
+      background: transparent;
+      border-top: 1px solid rgba(197, 160, 89, 0.22);
+      border-bottom: 1px solid rgba(197, 160, 89, 0.22);
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 18px;
@@ -1242,94 +1101,83 @@
 
     .briefing-col {
       text-align: left;
-      padding: 2px 6px;
+      padding: 2px 4px;
     }
 
     .briefing-k {
       font-family: var(--font-ui);
       font-size: 0.62rem;
       font-weight: 600;
-      letter-spacing: 0.24em;
-      color: var(--gold);
+      letter-spacing: 0.22em;
+      color: rgba(232, 207, 150, 0.78);
       margin-bottom: 5px;
     }
 
     .briefing-v {
-      font-family: var(--font-display);
-      font-size: clamp(1.08rem, 1.8vw, 1.24rem);
+      font-family: var(--font-editorial);
+      font-size: clamp(1.12rem, 1.9vw, 1.24rem);
       font-weight: 500;
       letter-spacing: 0.02em;
-      color: var(--text-bright);
-      line-height: 1.28;
+      color: #F5F2EC;
+      line-height: 1.3;
       font-variant-numeric: tabular-nums;
     }
 
-    /* Official Signature Block — Clean & Uncluttered */
+    /* Official Signature Emblem — Prestigious Gold Foil on Seamless Obsidian */
     .memo-signature {
-      margin-top: 56px;
-      padding-top: 24px;
+      margin-top: 64px;
+      padding: 40px 0 44px;
       text-align: center;
+      background: transparent;
     }
 
     .sig-seal-line {
       display: flex;
       align-items: center;
       justify-content: center;
-      margin-bottom: 20px;
+      gap: 20px;
+      max-width: 320px;
+      margin: 0 auto 20px;
     }
 
-    .sig-rule {
-      display: none;
+    .sig-seal-line::before,
+    .sig-seal-line::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(90deg, transparent 0%, rgba(197, 160, 89, 0.42) 100%);
+    }
+
+    .sig-seal-line::after {
+      background: linear-gradient(90deg, rgba(197, 160, 89, 0.42) 0%, transparent 100%);
     }
 
     .sig-crest-img {
-      width: 72px;
+      width: 56px;
       height: auto;
-      filter: drop-shadow(0 6px 18px rgba(0, 0, 0, 0.72));
-    }
-
-    .sig-order {
-      font-family: var(--font-ui);
-      font-size: 0.76rem;
-      font-weight: 600;
-      letter-spacing: 0.28em;
-      color: var(--gold);
+      opacity: 0.94;
     }
 
     .sig-univ {
-      font-family: var(--font-display);
-      font-size: 1.26rem;
-      font-weight: 500;
-      letter-spacing: 0.06em;
-      color: var(--text-bright);
-      margin-top: 8px;
-    }
-
-    .sig-motto {
       font-family: var(--font-editorial);
-      font-style: italic;
-      font-size: 0.94rem;
-      letter-spacing: 0.03em;
-      color: rgba(232, 207, 150, 0.72);
-      margin-top: 14px;
+      font-size: clamp(0.9rem, 2.2vw, 1.06rem);
+      font-weight: 500;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--gold-light);
+      line-height: 1.45;
     }
 
-    /* RSVP Section — Bold Burgundy & Black */
+    /* RSVP Section — Cohesive Imperial Burgundy & Seamless Obsidian */
     .rsvp-section {
-      margin-top: 52px;
-      padding: 46px 28px 42px;
+      position: relative;
+      z-index: 4;
+      margin-top: 24px;
+      padding: 48px 24px 44px;
       text-align: center;
-      background:
-        radial-gradient(ellipse 85% 90% at 50% 0%, rgba(117, 10, 40, 0.72) 0%, rgba(12, 2, 5, 0.98) 78%);
-    }
-
-    .rsvp-kicker {
-      font-family: var(--font-ui);
-      font-size: 0.68rem;
-      font-weight: 600;
-      letter-spacing: 0.28em;
-      color: var(--gold);
-      margin-bottom: 10px;
+      background: linear-gradient(180deg, rgba(86, 6, 29, 0.46) 0%, rgba(28, 3, 10, 0.32) 70%, transparent 100%);
+      border-top: 1px solid rgba(142, 14, 50, 0.56);
+      border-bottom: 1px solid rgba(117, 10, 40, 0.32);
     }
 
     .rsvp-title {
@@ -1350,11 +1198,14 @@
     }
 
     .rsvp-btn-group {
+      position: relative;
+      z-index: 3;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: center;
       gap: 14px;
+      pointer-events: auto;
     }
 
     .btn-imperial {
@@ -1375,8 +1226,8 @@
       transition: transform 0.2s var(--ease-lux), background 0.2s ease, color 0.2s ease;
     }
 
-    .btn-imperial:hover {
-      transform: translateY(-1px);
+    .btn-imperial:active {
+      transform: scale(0.975);
       background: var(--red-bright);
       color: #FFFFFF;
     }
@@ -1386,8 +1237,8 @@
       align-items: center;
       justify-content: center;
       gap: 8px;
-      min-height: 46px;
-      padding: 11px 26px;
+      min-height: 48px;
+      padding: 12px 26px;
       background: linear-gradient(150deg, #E6CA8B 0%, var(--gold) 60%, #A48040 100%);
       color: #140307;
       font-family: var(--font-ui);
@@ -1396,11 +1247,11 @@
       letter-spacing: 0.14em;
       text-transform: uppercase;
       border: 1px solid var(--gold-pale);
-      transition: transform 0.2s var(--ease-lux), filter 0.2s ease;
+      transition: transform 0.15s var(--ease-lux), filter 0.15s ease;
     }
 
-    .btn-gold:hover {
-      transform: translateY(-1px);
+    .btn-gold:active {
+      transform: scale(0.975);
       filter: brightness(1.06);
     }
 
@@ -1419,13 +1270,33 @@
       letter-spacing: 0.14em;
       text-transform: uppercase;
       border: 1px solid var(--gold-rule-strong);
-      transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+      transition: background 0.15s ease, border-color 0.15s ease, transform 0.15s ease;
     }
 
-    .btn-outline:hover {
-      background: var(--bronze-soft);
+    .btn-outline:active {
+      transform: scale(0.975);
+      background: rgba(86, 6, 29, 0.42);
       border-color: var(--gold);
       color: var(--text-bright);
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .btn-imperial:hover {
+        transform: translateY(-1px);
+        background: var(--red-bright);
+        color: #FFFFFF;
+      }
+
+      .btn-gold:hover {
+        transform: translateY(-1px);
+        filter: brightness(1.06);
+      }
+
+      .btn-outline:hover {
+        background: rgba(86, 6, 29, 0.36);
+        border-color: var(--gold);
+        color: var(--text-bright);
+      }
     }
 
     .rsvp-error {
@@ -1498,13 +1369,15 @@
       margin-bottom: 18px;
     }
 
-    /* Footer Action Row (Reply + Print + Replay Lockscreen — NO Copy) */
+    /* Footer Action Row (Reply + Replay Lockscreen) */
     .email-footer-actions {
-      margin-top: 22px;
+      max-width: 740px;
+      margin: 26px auto 0;
+      padding: 0 clamp(18px, 5vw, 32px);
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      justify-content: space-between;
+      justify-content: center;
       gap: 12px;
     }
 
@@ -1521,7 +1394,7 @@
       height: 38px;
       padding: 0 18px;
       border: 1px solid var(--gold-rule-strong);
-      background: #080204;
+      background: #060103;
       font-family: var(--font-ui);
       font-size: 12.5px;
       font-weight: 500;
@@ -1538,7 +1411,8 @@
     /* Inline Reply Composer */
     .reply-composer {
       display: none;
-      margin-top: 18px;
+      max-width: 740px;
+      margin: 18px auto 0;
       background: #0A0205;
       border: 1px solid var(--gold-rule-strong);
       overflow: hidden;
@@ -1593,7 +1467,9 @@
     }
 
     .sent-replies {
-      margin-top: 16px;
+      max-width: 740px;
+      margin: 16px auto 0;
+      padding: 0 clamp(18px, 5vw, 32px);
       display: flex;
       flex-direction: column;
       gap: 12px;
@@ -1622,31 +1498,19 @@
     }
 
     .site-footer {
-      max-width: 880px;
-      margin: 36px auto 0;
+      max-width: 740px;
+      margin: 28px auto 0;
+      padding: 0 18px;
       text-align: center;
-      font-family: var(--font-ui);
-      font-size: 11.5px;
-      color: var(--text-muted);
       display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 4px;
-    }
-
-    .site-footer .ft-mark {
-      font-family: var(--font-display);
-      color: var(--gold);
-      font-size: 13px;
-      letter-spacing: 0.3em;
+      justify-content: center;
     }
 
     .site-credit {
-      margin-top: 10px;
       font-family: var(--font-ui);
       font-size: 10px;
       letter-spacing: 0.08em;
-      color: rgba(229, 223, 213, 0.36);
+      color: rgba(229, 223, 213, 0.38);
     }
 
     /* =====================================================================
@@ -1655,14 +1519,13 @@
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      z-index: 400;
+      z-index: 999;
       display: none;
       align-items: center;
       justify-content: center;
       padding: 16px;
-      background: rgba(0, 0, 0, 0.88);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
+      background: rgba(6, 1, 3, 0.92);
+      overflow-y: auto;
       overscroll-behavior: contain;
       -webkit-overflow-scrolling: touch;
     }
@@ -1685,10 +1548,101 @@
       max-height: 92dvh;
       overflow-y: auto;
       -webkit-overflow-scrolling: touch;
-      background: #060103;
-      border: 1px solid rgba(197, 160, 89, 0.32);
-      box-shadow: 0 42px 104px -12px rgba(0, 0, 0, 0.96), 0 0 60px -18px rgba(86, 6, 29, 0.8);
+      background: #090809;
+      border: 1px solid rgba(229, 223, 213, 0.22);
+      box-shadow: 0 36px 96px -14px rgba(0, 0, 0, 0.94);
       animation: modalCardPop 0.3s var(--ease-spring) forwards;
+      transition: background 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease;
+    }
+
+    .modal-card.is-tier-gold {
+      background: linear-gradient(180deg, #16090A 0%, #090204 42%, #0B0504 100%);
+      border: 1px solid rgba(222, 186, 110, 0.64);
+      box-shadow:
+        0 42px 110px -10px rgba(0, 0, 0, 0.96),
+        0 0 58px -12px rgba(197, 160, 89, 0.34),
+        inset 0 1px 0 rgba(248, 229, 181, 0.32);
+    }
+
+    .modal-card.is-tier-gold .modal-banner {
+      background: linear-gradient(180deg, rgba(197, 160, 89, 0.2) 0%, rgba(86, 6, 29, 0.26) 56%, transparent 100%);
+      border-bottom: 1px solid rgba(222, 186, 110, 0.24);
+    }
+
+    .modal-card.is-tier-gold .modal-heading {
+      color: #F8E5B5;
+      letter-spacing: 0.08em;
+    }
+
+    .modal-tier-tag {
+      display: none;
+      margin-top: 4px;
+      font-family: var(--font-ui);
+      font-size: 0.6rem;
+      font-weight: 600;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: #DFBC72;
+    }
+
+    .modal-card.is-tier-gold .modal-tier-tag {
+      display: block;
+    }
+
+    .modal-card.is-tier-gold .modal-personalize-toggle {
+      background: rgba(197, 160, 89, 0.12);
+      border: 1px solid rgba(197, 160, 89, 0.28);
+      color: #F5DFAC;
+    }
+
+    .modal-card.is-tier-gold .field-input {
+      border-color: rgba(212, 175, 98, 0.56);
+      color: #FFF8EA;
+    }
+
+    .modal-card.is-tier-maroon {
+      background: linear-gradient(180deg, #1E040C 0%, #0A0104 48%, #0C0206 100%);
+      border: 1px solid rgba(155, 28, 64, 0.62);
+      box-shadow:
+        0 40px 104px -12px rgba(0, 0, 0, 0.96),
+        0 0 54px -14px rgba(117, 10, 40, 0.48),
+        inset 0 1px 0 rgba(216, 120, 146, 0.2);
+    }
+
+    .modal-card.is-tier-maroon .modal-banner {
+      background: linear-gradient(180deg, rgba(117, 10, 40, 0.48) 0%, rgba(42, 3, 14, 0.22) 60%, transparent 100%);
+      border-bottom: 1px solid rgba(155, 28, 64, 0.34);
+    }
+
+    .modal-card.is-tier-maroon .modal-heading {
+      color: #FCE9EE;
+    }
+
+    .modal-card.is-tier-maroon .modal-tier-tag {
+      display: block;
+      color: #E294A8;
+    }
+
+    .modal-card.is-tier-maroon .modal-personalize-toggle {
+      background: rgba(86, 6, 29, 0.34);
+      border: 1px solid rgba(155, 28, 64, 0.38);
+      color: #F4DCE2;
+    }
+
+    .modal-card.is-tier-maroon .field-input {
+      border-color: rgba(155, 28, 64, 0.56);
+      color: #FFF5F7;
+    }
+
+    .briefing-group-label {
+      font-family: var(--font-ui);
+      font-size: 0.64rem;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: rgba(232, 207, 150, 0.86);
+      margin-top: 22px;
+      margin-bottom: -14px;
     }
 
     @keyframes modalCardPop {
@@ -1841,7 +1795,9 @@
       display: block;
       width: 100%;
       max-width: 360px;
+      aspect-ratio: 4 / 5;
       height: auto;
+      object-fit: cover;
       margin: 0 auto;
       box-shadow: 0 24px 56px -10px rgba(0, 0, 0, 0.96), 0 0 36px -16px rgba(197, 160, 89, 0.25);
       background: #000000;
@@ -1968,19 +1924,11 @@
        ===================================================================== */
     @media (max-width: 720px) {
       .email-shell {
-        padding: 14px 10px 64px;
+        padding: 0 0 48px;
       }
 
       .email-msg-header {
         padding: 20px 18px 18px;
-      }
-
-      .memo-letterhead {
-        padding: 44px 18px 36px;
-      }
-
-      .memo-letterhead::before {
-        inset: 10px;
       }
 
       .memo-heading-block {
@@ -2032,19 +1980,22 @@
       }
 
       .college-table tr {
-        padding: 13px 10px;
+        padding: 15px 8px 15px 10px;
       }
 
       .college-table td,
       .college-table td.col-name {
         width: 100%;
-        padding: 2px 0;
+        padding: 1px 0;
+        font-size: 1.08rem;
+        line-height: 1.42;
       }
 
       .college-table td.col-resp {
-        font-size: 1.02rem;
-        color: var(--gold-light);
-        margin-top: 2px;
+        font-size: 0.98rem;
+        color: rgba(229, 223, 213, 0.66);
+        margin-top: 4px;
+        line-height: 1.45;
       }
 
       .details-grid {
@@ -2059,11 +2010,6 @@
     }
 
     @media (max-width: 440px) {
-      .lh-doc-title {
-        letter-spacing: 0.2em;
-        font-size: 0.68rem;
-      }
-
       .gmail-notif {
         padding: 14px;
         gap: 11px;
@@ -2112,7 +2058,6 @@
         print-color-adjust: exact !important;
       }
 
-      .grain-overlay,
       .lockscreen,
       .read-progress,
       .email-toolbar,
@@ -2158,7 +2103,6 @@
   </style>
 </head>
 <body class="lock-active">
-  <div class="grain-overlay" aria-hidden="true"></div>
 
   <!-- ===================================================================
        VIEW 1: LOCKSCREEN + GMAIL NOTIFICATION POP-UP
@@ -2269,7 +2213,6 @@
             <img class="crest-img" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="AVIU Crest" />
             <span>AVIU</span>
           </span>
-          <span class="tb-label">Inbox &middot; Official Dispatch</span>
         </div>
 
         <div class="tb-actions">
@@ -2278,34 +2221,13 @@
               <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
             </svg>
           </button>
-          <button type="button" class="tb-icon-btn" id="printToolbarBtn" title="Print memorandum" aria-label="Print memorandum">
-            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-              <polyline points="6 9 6 2 18 2 18 9"/>
-              <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/>
-              <rect x="6" y="14" width="12" height="8"/>
-            </svg>
-          </button>
         </div>
       </div>
     </header>
 
     <div class="email-shell">
       <section class="email-msg-header">
-        <div class="email-folder-row">
-          <span class="email-path">
-            <strong>Primary</strong>
-            <span aria-hidden="true">/</span>
-            <span>University Council</span>
-            <span aria-hidden="true">/</span>
-            <span>Official Memorandum</span>
-          </span>
-          <span id="headerTimestamp">Official Notice &middot; 8:00 AM</span>
-        </div>
-
-        <h1 class="email-subject-line">
-          Founder’s Week and The Imperial Gala — Official Schedule and College Participation
-        </h1>
-
+        <div class="email-msg-header-inner">
         <div class="email-sender-row">
           <div class="sender-avatar" aria-hidden="true">
             <img class="crest-img" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="" />
@@ -2344,21 +2266,10 @@
             </div>
           </div>
         </div>
+        </div>
       </section>
 
       <article class="memo-sheet" id="memoSheet">
-        <header class="memo-letterhead">
-          <div class="crest-wrap">
-            <img class="crest-img lh-crest-img" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="Averon Vale Imperial University Crest" />
-            <div class="monogram-aviu">AVIU</div>
-          </div>
-
-          <div class="lh-university">AVERON VALE<br />IMPERIAL UNIVERSITY</div>
-          <div class="lh-office">OFFICE OF THE IMPERIAL COUNCIL</div>
-
-          <div class="lh-doc-title">UNIVERSITY MEMORANDUM</div>
-        </header>
-
         <div class="memo-body">
           <div class="memo-prose">
             <div class="memo-heading-block reveal">
@@ -2576,16 +2487,17 @@
               </p>
             </section>
 
-            <!-- VI. MANDATORY PLANNING BRIEFING — REDESIGNED PRESTIGIOUS LEDGER -->
+            <!-- VI. MANDATORY MEETINGS -->
             <section class="memo-section" id="section-briefing">
               <h2 class="memo-sec-title reveal">
-                <span class="memo-sec-num">VI.</span> MANDATORY PLANNING BRIEFING
+                <span class="memo-sec-num">VI.</span> MANDATORY MEETINGS
               </h2>
 
               <p class="memo-p reveal">
-                All eight <strong>College Student Organization Presidents</strong> and their appointed senior representatives are required to attend the initial joint planning briefing.
+                All eight <strong>College Student Organization Presidents</strong>, their appointed senior representatives, and the <strong>Imperial Council</strong> are required to attend the initial joint planning briefing.
               </p>
 
+              <div class="briefing-group-label reveal">Presidents, Representatives &amp; Council</div>
               <div class="briefing-ledger reveal">
                 <div class="briefing-col">
                   <div class="briefing-k">DATE</div>
@@ -2593,7 +2505,27 @@
                 </div>
                 <div class="briefing-col">
                   <div class="briefing-k">TIME</div>
-                  <div class="briefing-v" style="color: var(--gold-light);">10:00 AM</div>
+                  <div class="briefing-v">10:00 AM</div>
+                </div>
+                <div class="briefing-col">
+                  <div class="briefing-k">VENUE</div>
+                  <div class="briefing-v">Imperial Hall</div>
+                </div>
+              </div>
+
+              <p class="memo-p reveal">
+                All <strong>students</strong> are required to attend the mandatory general student meeting. Confirming your mandatory attendance shall also serve as official confirmation of participation in all <strong>Founder’s Week</strong> and <strong>The Imperial Gala</strong> events.
+              </p>
+
+              <div class="briefing-group-label reveal">All Students</div>
+              <div class="briefing-ledger reveal">
+                <div class="briefing-col">
+                  <div class="briefing-k">DATE</div>
+                  <div class="briefing-v">Friday</div>
+                </div>
+                <div class="briefing-col">
+                  <div class="briefing-k">TIME</div>
+                  <div class="briefing-v">10:00 AM</div>
                 </div>
                 <div class="briefing-col">
                   <div class="briefing-k">VENUE</div>
@@ -2605,7 +2537,7 @@
                 <span class="hl">Attendance is compulsory.</span> Each President shall be responsible for ensuring the attendance of their appointed representative.
               </p>
               <p class="memo-p reveal">
-                Further instructions regarding project assignments, committee structures, and preparation schedules shall be provided during the briefing.
+                Further instructions regarding project assignments, committee structures, and preparation schedules shall be provided during the meetings.
               </p>
               <p class="memo-p reveal">
                 All concerned are expected to observe the prescribed schedule and fulfill their respective responsibilities.
@@ -2617,17 +2549,14 @@
               <div class="sig-seal-line" aria-hidden="true">
                 <img class="crest-img sig-crest-img" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="" />
               </div>
-              <div class="sig-order">BY ORDER OF THE IMPERIAL COUNCIL</div>
               <div class="sig-univ">Averon Vale Imperial University</div>
-              <div class="sig-motto">Ad Maiora — Toward Greater Things.</div>
             </footer>
 
             <!-- INTERACTIVE RSVP: "ARE YOU JOINING?" -->
             <section class="rsvp-section reveal" id="rsvpSection" aria-labelledby="rsvpHeading">
-              <div class="rsvp-kicker">OFFICIAL RESPONSE</div>
               <h2 class="rsvp-title" id="rsvpHeading">Are you joining?</h2>
               <p class="rsvp-desc" id="rsvpDesc">
-                Kindly confirm your attendance and participation for Founder’s Week and The Imperial Gala to receive your official confirmation card.
+                Confirm your mandatory attendance for the <strong>Friday</strong> general student meeting. This also serves as your official confirmation to participate in all Founder’s Week and The Imperial Gala events.
               </p>
 
               <div class="rsvp-btn-group" id="rsvpButtons">
@@ -2642,7 +2571,7 @@
 
               <div class="rsvp-error" id="rsvpError" role="alert" aria-live="assertive">
                 <div class="rsvp-error-title">Attendance Is Compulsory</div>
-                <div class="rsvp-error-text">Participation in Founder’s Week, The Imperial Gala, and the Mandatory Planning Briefing is required of all concerned. Unable to attend is not permitted — please confirm your participation above.</div>
+                <div class="rsvp-error-text">Attendance at the Friday general student meeting is mandatory for all students and confirms your participation in all Founder’s Week and The Imperial Gala events. Presidents, representatives, and Council officers must also attend Tuesday’s briefing. Unable to attend is not permitted.</div>
               </div>
 
               <div class="rsvp-confirmed-summary" id="rsvpSummary">
@@ -2658,26 +2587,15 @@
         </div>
       </article>
 
-      <!-- Gmail Footer Actions (Reply, Print, Replay Lockscreen — Copy removed) -->
+      <!-- Footer Actions (Reply & Replay Lockscreen) -->
       <div class="email-footer-actions">
-        <div class="email-action-row">
-          <button type="button" class="mail-pill-btn" id="openReplyBtn">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-              <polyline points="9 17 4 12 9 7"/>
-              <path d="M20 18v-2a4 4 0 0 0-4-4H4"/>
-            </svg>
-            <span>Reply</span>
-          </button>
-          <button type="button" class="mail-pill-btn" id="printFooterBtn">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-              <polyline points="6 9 6 2 18 2 18 9"/>
-              <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/>
-              <rect x="6" y="14" width="12" height="8"/>
-            </svg>
-            <span>Print</span>
-          </button>
-        </div>
-
+        <button type="button" class="mail-pill-btn" id="openReplyBtn">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="9 17 4 12 9 7"/>
+            <path d="M20 18v-2a4 4 0 0 0-4-4H4"/>
+          </svg>
+          <span>Reply</span>
+        </button>
         <button type="button" class="mail-pill-btn" id="replayLockFooterBtn">
           <span>Replay Lockscreen</span>
         </button>
@@ -2697,8 +2615,6 @@
       <div class="sent-replies" id="sentReplies"></div>
 
       <footer class="site-footer">
-        <span class="ft-mark">AVIU</span>
-        <span>Averon Vale Imperial University &middot; Office of the Imperial Council</span>
         <span class="site-credit">website by: aev | @aevamour</span>
       </footer>
     </div>
@@ -2717,16 +2633,17 @@
           </svg>
         </button>
         <h2 class="modal-heading" id="modalHeading">Participation Confirmed</h2>
+        <div class="modal-tier-tag" id="modalTierTag">Leadership Edition</div>
       </div>
 
       <div class="modal-body">
         <div class="pass-preview-wrap">
           <img id="passPreviewImg" class="pass-preview-img" alt="AVIU Official Confirmation Card" />
-          <div class="pass-save-hint">Tap <strong>Save to Photos</strong> to open your device album saver, or press &amp; hold the card.</div>
+          <div class="pass-save-hint">Tap <strong>Save to Photos</strong> or press &amp; hold the card.</div>
         </div>
 
         <button type="button" class="modal-personalize-toggle" id="togglePersonalizeBtn" aria-expanded="false">
-          <span>Personalize name, college &amp; role on card</span>
+          <span>Personalize name, college &amp; role</span>
           <span id="personalizeArrow" aria-hidden="true">+</span>
         </button>
 
@@ -2752,12 +2669,19 @@
           <div>
             <label class="field-label" for="inputRole">Role / Capacity</label>
             <select class="field-input" id="inputRole">
-              <option value="General Participant">General Participant / Averonian</option>
-              <option value="College Student Organization President">College Student Organization President</option>
-              <option value="Appointed Senior Representative">Appointed Senior Representative</option>
-              <option value="ICADC Student Model">ICADC Student Model</option>
-              <option value="Additional College Runway Model">Additional College Runway Model</option>
-              <option value="Event Committee / Personnel">Event Committee / Personnel</option>
+              <optgroup label="General">
+                <option value="Student">Student</option>
+              </optgroup>
+              <optgroup label="Higher Positions / Leadership">
+                <option value="Imperial Council Officer">Imperial Council Officer</option>
+                <option value="College Student Organization President">College Student Organization President</option>
+                <option value="Appointed Senior Representative">Appointed Senior Representative</option>
+              </optgroup>
+              <optgroup label="Event Participation">
+                <option value="ICADC Student Model">ICADC Student Model</option>
+                <option value="Additional College Runway Model">Additional College Runway Model</option>
+                <option value="Event Committee / Personnel">Event Committee / Personnel</option>
+              </optgroup>
             </select>
           </div>
           <button type="submit" class="btn-imperial" style="min-height:44px;">Update Confirmation Card</button>
@@ -2772,7 +2696,6 @@
             </svg>
             <span>Save to Photos</span>
           </button>
-          <button type="button" class="btn-quiet" id="printReceiptBtn">Print</button>
           <button type="button" class="btn-quiet" id="doneModalBtn">Done</button>
         </div>
 
@@ -2797,7 +2720,7 @@
       </div>
       <div class="compulsory-body">
         <p class="compulsory-copy">
-          Presence at <strong>Founder’s Week</strong>, <strong>The Imperial Gala</strong>, and the <strong>Mandatory Planning Briefing</strong> is required of all concerned. Declining participation is not permitted.
+          Attendance at the <strong>Friday General Student Meeting</strong> is compulsory for all students and confirms participation in all <strong>Founder’s Week</strong> and <strong>The Imperial Gala</strong> events. Presidents, representatives, and Council officers are also required at the <strong>Tuesday</strong> briefing. Declining is not permitted.
         </p>
         <div class="compulsory-actions">
           <button type="button" class="btn-imperial" id="compulsoryConfirmBtn">
@@ -2810,7 +2733,7 @@
     </div>
   </div>
 
-  <canvas id="passCanvas" width="1080" height="1350" style="display:none;" aria-hidden="true"></canvas>
+  <canvas id="passCanvas" width="2160" height="2700" style="display:none;" aria-hidden="true"></canvas>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
@@ -2838,12 +2761,9 @@
       const replayLockFooterBtn = document.getElementById("replayLockFooterBtn");
       const starBtn = document.getElementById("starBtn");
       const starIcon = document.getElementById("starIcon");
-      const printToolbarBtn = document.getElementById("printToolbarBtn");
-      const printFooterBtn = document.getElementById("printFooterBtn");
 
       const toggleDetailsBtn = document.getElementById("toggleDetailsBtn");
       const emailDetailsDrawer = document.getElementById("emailDetailsDrawer");
-      const headerTimestamp = document.getElementById("headerTimestamp");
       const senderDateLabel = document.getElementById("senderDateLabel");
       const detailsDateText = document.getElementById("detailsDateText");
 
@@ -2870,7 +2790,6 @@
       const closeModalBtn = document.getElementById("closeModalBtn");
       const doneModalBtn = document.getElementById("doneModalBtn");
       const saveImageBtn = document.getElementById("saveImageBtn");
-      const printReceiptBtn = document.getElementById("printReceiptBtn");
       const modalHeading = document.getElementById("modalHeading");
       const passPreviewImg = document.getElementById("passPreviewImg");
       const passCanvas = document.getElementById("passCanvas");
@@ -2893,7 +2812,10 @@
 
       try {
         const saved = localStorage.getItem(STORAGE_KEY);
-        if (saved) state = Object.assign(state, JSON.parse(saved));
+        if (saved) {
+          state = Object.assign(state, JSON.parse(saved));
+          if (state.rsvp && state.rsvp.role === "General Participant") state.rsvp.role = "Student";
+        }
       } catch (err) { /* ignore */ }
 
       function saveState() {
@@ -2932,6 +2854,7 @@
 
       let latestPassBlob = null;
       let latestPassDataUrl = "";
+      let activeRenderPromise = null;
 
       function canvasToBlobAsync(canvas) {
         return new Promise(function (resolve) {
@@ -2957,6 +2880,44 @@
         });
       }
 
+      const HIGH_POSITION_ROLES = [
+        "Imperial Council Officer",
+        "College Student Organization President",
+        "Appointed Senior Representative"
+      ];
+
+      const EVENT_PARTICIPATION_ROLES = [
+        "ICADC Student Model",
+        "Additional College Runway Model",
+        "Event Committee / Personnel"
+      ];
+
+      function getRoleTier(role) {
+        if (HIGH_POSITION_ROLES.indexOf(role) !== -1) return "gold";
+        if (EVENT_PARTICIPATION_ROLES.indexOf(role) !== -1) return "maroon";
+        return "basic";
+      }
+
+      const modalTierTag = document.getElementById("modalTierTag");
+
+      function syncModalTierVisual(role) {
+        const card = confirmModal.querySelector(".modal-card");
+        if (!card) return;
+        const tier = getRoleTier(role);
+        card.classList.toggle("is-tier-gold", tier === "gold");
+        card.classList.toggle("is-tier-maroon", tier === "maroon");
+        if (tier === "gold") {
+          modalHeading.textContent = "Leadership Confirmed";
+          if (modalTierTag) modalTierTag.textContent = "Imperial Gold Edition";
+        } else if (tier === "maroon") {
+          modalHeading.textContent = "Participation Confirmed";
+          if (modalTierTag) modalTierTag.textContent = "Event Participation";
+        } else {
+          modalHeading.textContent = "Participation Confirmed";
+          if (modalTierTag) modalTierTag.textContent = "";
+        }
+      }
+
       async function renderConfirmationPass() {
         if (!state.rsvp) return null;
         if (document.fonts && document.fonts.ready) {
@@ -2964,11 +2925,22 @@
         }
         const crest = await withTimeout(loadCrestPng(), 900, crestImgEl);
 
-        const W = passCanvas.width;
-        const H = passCanvas.height;
-        const ctx = passCanvas.getContext("2d");
+        const roleLabel = state.rsvp.role || "Student";
+        const tier = getRoleTier(roleLabel);
+        const isGold = tier === "gold";
+        const isMaroon = tier === "maroon";
+        syncModalTierVisual(roleLabel);
 
-        // Helper for refined letter-spaced typography on canvas
+        const SCALE = 2;
+        const W = 1080;
+        const H = 1350;
+        passCanvas.width = W * SCALE;
+        passCanvas.height = H * SCALE;
+        const ctx = passCanvas.getContext("2d");
+        ctx.setTransform(SCALE, 0, 0, SCALE, 0, 0);
+        ctx.imageSmoothingEnabled = true;
+        ctx.imageSmoothingQuality = "high";
+
         function fillSpacedText(text, cx, y, spacing) {
           if (!spacing) {
             ctx.fillText(text, cx, y);
@@ -2989,75 +2961,166 @@
           ctx.textAlign = prevAlign;
         }
 
-        // Pure Velvet Obsidian (#040102) + Restrained Imperial Burgundy Zenith Wash
-        ctx.fillStyle = "#040102";
-        ctx.fillRect(0, 0, W, H);
+        if (isGold) {
+          /* TIER 3 — SPECIAL IMPERIAL GOLD EDITION (Higher Positions) */
+          ctx.fillStyle = "#080304";
+          ctx.fillRect(0, 0, W, H);
 
-        const silkTop = ctx.createRadialGradient(W / 2, 165, 24, W / 2, 240, 760);
-        silkTop.addColorStop(0, "rgba(104, 9, 36, 0.82)");
-        silkTop.addColorStop(0.45, "rgba(86, 6, 29, 0.42)");
-        silkTop.addColorStop(1, "rgba(4, 1, 2, 0)");
-        ctx.fillStyle = silkTop;
-        ctx.fillRect(0, 0, W, H);
+          const aura = ctx.createRadialGradient(W / 2, 180, 20, W / 2, 260, 760);
+          aura.addColorStop(0, "rgba(197, 160, 89, 0.34)");
+          aura.addColorStop(0.36, "rgba(117, 10, 40, 0.28)");
+          aura.addColorStop(1, "rgba(8, 3, 4, 0)");
+          ctx.fillStyle = aura;
+          ctx.fillRect(0, 0, W, H);
 
-        const silkBottom = ctx.createRadialGradient(W / 2, H - 120, 20, W / 2, H - 120, 560);
-        silkBottom.addColorStop(0, "rgba(86, 6, 29, 0.34)");
-        silkBottom.addColorStop(1, "rgba(4, 1, 2, 0)");
-        ctx.fillStyle = silkBottom;
-        ctx.fillRect(0, 0, W, H);
+          const sheen = ctx.createLinearGradient(0, 0, W, H);
+          sheen.addColorStop(0, "rgba(248, 229, 181, 0.05)");
+          sheen.addColorStop(0.5, "rgba(197, 160, 89, 0.01)");
+          sheen.addColorStop(1, "rgba(248, 229, 181, 0.05)");
+          ctx.fillStyle = sheen;
+          ctx.fillRect(0, 0, W, H);
 
-        // Single whisper-fine antique gold hairline frame (no extra clutter)
-        const m = 56;
-        ctx.strokeStyle = "rgba(197, 160, 89, 0.34)";
-        ctx.lineWidth = 1.25;
-        ctx.strokeRect(m, m, W - m * 2, H - m * 2);
+          const frameGrad = ctx.createLinearGradient(52, 52, W - 52, H - 52);
+          frameGrad.addColorStop(0, "#F5DFAC");
+          frameGrad.addColorStop(0.5, "#C5A059");
+          frameGrad.addColorStop(1, "#F6E6BF");
+          ctx.strokeStyle = frameGrad;
+          ctx.lineWidth = 1.8;
+          ctx.strokeRect(52, 52, W - 104, H - 104);
+
+          ctx.strokeStyle = "rgba(222, 186, 110, 0.36)";
+          ctx.lineWidth = 0.8;
+          ctx.strokeRect(66, 66, W - 132, H - 132);
+
+          const cs = 20;
+          ctx.strokeStyle = "#F5DFAC";
+          ctx.lineWidth = 1.5;
+          [[52,52,1,1],[W-52,52,-1,1],[52,H-52,1,-1],[W-52,H-52,-1,-1]].forEach(function (c) {
+            ctx.beginPath();
+            ctx.moveTo(c[0], c[1] + c[3] * cs);
+            ctx.lineTo(c[0], c[1]);
+            ctx.lineTo(c[0] + c[2] * cs, c[1]);
+            ctx.stroke();
+          });
+        } else if (isMaroon) {
+          /* TIER 2 — IMPERIAL MAROON / RED EDITION (Event Participation) */
+          const bg = ctx.createLinearGradient(0, 0, 0, H);
+          bg.addColorStop(0, "#2A040F");
+          bg.addColorStop(0.46, "#140207");
+          bg.addColorStop(1, "#060103");
+          ctx.fillStyle = bg;
+          ctx.fillRect(0, 0, W, H);
+
+          const crimson = ctx.createRadialGradient(W / 2, 190, 20, W / 2, 260, 720);
+          crimson.addColorStop(0, "rgba(142, 14, 50, 0.56)");
+          crimson.addColorStop(0.45, "rgba(86, 6, 29, 0.28)");
+          crimson.addColorStop(1, "rgba(6, 1, 3, 0)");
+          ctx.fillStyle = crimson;
+          ctx.fillRect(0, 0, W, H);
+
+          ctx.strokeStyle = "rgba(176, 38, 72, 0.58)";
+          ctx.lineWidth = 1.5;
+          ctx.strokeRect(54, 54, W - 108, H - 108);
+
+          ctx.strokeStyle = "rgba(255, 224, 232, 0.14)";
+          ctx.lineWidth = 0.75;
+          ctx.strokeRect(66, 66, W - 132, H - 132);
+        } else {
+          /* TIER 1 — CLEAN BASIC EDITION (Normal Students) */
+          ctx.fillStyle = "#080708";
+          ctx.fillRect(0, 0, W, H);
+
+          ctx.strokeStyle = "rgba(229, 223, 213, 0.18)";
+          ctx.lineWidth = 1;
+          ctx.strokeRect(58, 58, W - 116, H - 116);
+        }
 
         ctx.textAlign = "center";
 
-        // Soft warm luminous halo behind the transparent gold crest
+        // Crest
         if (crest && crest.naturalWidth > 0) {
-          const halo = ctx.createRadialGradient(W / 2, 210, 12, W / 2, 210, 155);
-          halo.addColorStop(0, "rgba(232, 207, 150, 0.14)");
-          halo.addColorStop(1, "rgba(0, 0, 0, 0)");
-          ctx.fillStyle = halo;
-          ctx.fillRect(W / 2 - 165, 55, 330, 310);
+          if (isGold) {
+            const halo = ctx.createRadialGradient(W / 2, 218, 10, W / 2, 218, 165);
+            halo.addColorStop(0, "rgba(248, 229, 181, 0.24)");
+            halo.addColorStop(1, "rgba(0, 0, 0, 0)");
+            ctx.fillStyle = halo;
+            ctx.fillRect(W / 2 - 175, 53, 350, 330);
+          } else if (isMaroon) {
+            const halo = ctx.createRadialGradient(W / 2, 218, 10, W / 2, 218, 155);
+            halo.addColorStop(0, "rgba(169, 27, 66, 0.28)");
+            halo.addColorStop(1, "rgba(0, 0, 0, 0)");
+            ctx.fillStyle = halo;
+            ctx.fillRect(W / 2 - 165, 63, 330, 310);
+          }
 
-          const drawH = 166;
+          const drawH = isGold ? 160 : (isMaroon ? 148 : 136);
           const drawW = Math.round(drawH * (crest.naturalWidth / crest.naturalHeight));
-          ctx.drawImage(crest, (W - drawW) / 2, 126, drawW, drawH);
+          ctx.drawImage(crest, (W - drawW) / 2, 138, drawW, drawH);
         }
 
-        // Minimalist engraved institutional header
-        ctx.fillStyle = "#FFFFFF";
-        ctx.font = "500 23px 'Bodoni Moda', Didot, Georgia, serif";
-        fillSpacedText("AVERON VALE IMPERIAL UNIVERSITY", W / 2, crest ? 356 : 210, 4.6);
+        // Ultra-clean, airy institutional header (zero crowded subtitles)
+        if (isGold) {
+          const titleFoil = ctx.createLinearGradient(220, 340, W - 220, 370);
+          titleFoil.addColorStop(0, "#D9B366");
+          titleFoil.addColorStop(0.5, "#FFF0C8");
+          titleFoil.addColorStop(1, "#C59A4B");
+          ctx.fillStyle = titleFoil;
+          ctx.font = "600 23px 'Bodoni Moda', serif";
+          fillSpacedText("AVERON VALE IMPERIAL UNIVERSITY", W / 2, 360, 4.2);
 
-        ctx.fillStyle = "#C5A059";
-        ctx.font = "500 21px 'EB Garamond', Georgia, serif";
-        fillSpacedText("Office of the Imperial Council", W / 2, crest ? 394 : 250, 1.8);
+          ctx.fillStyle = "#DFBC72";
+          ctx.font = "500 18px 'EB Garamond', serif";
+          fillSpacedText("Imperial Leadership", W / 2, 398, 2.2);
 
-        ctx.fillStyle = "#F7F3EC";
-        ctx.font = "italic 400 35px 'EB Garamond', Georgia, serif";
-        ctx.fillText("Founder’s Week & The Imperial Gala", W / 2, 474);
+          ctx.fillStyle = "#FFF4D6";
+          ctx.font = "italic 400 34px 'EB Garamond', serif";
+          ctx.fillText("Founder’s Week & The Imperial Gala", W / 2, 468);
+        } else if (isMaroon) {
+          ctx.fillStyle = "#FCE9EE";
+          ctx.font = "500 22px 'EB Garamond', serif";
+          fillSpacedText("AVERON VALE IMPERIAL UNIVERSITY", W / 2, 352, 3.8);
 
-        // Open, boxless minimalist details ledger — pure typography & whisper hairlines
-        const leftX = 148;
-        const valX = 356;
-        const rightEdge = W - 148;
+          ctx.fillStyle = "#E08CA2";
+          ctx.font = "500 18px 'EB Garamond', serif";
+          fillSpacedText("Event Participant", W / 2, 388, 2.2);
+
+          ctx.fillStyle = "#FFFFFF";
+          ctx.font = "italic 400 33px 'EB Garamond', serif";
+          ctx.fillText("Founder’s Week & The Imperial Gala", W / 2, 458);
+        } else {
+          ctx.fillStyle = "#F2EFE9";
+          ctx.font = "500 21px 'EB Garamond', serif";
+          fillSpacedText("AVERON VALE IMPERIAL UNIVERSITY", W / 2, 342, 3.4);
+
+          ctx.fillStyle = "rgba(210, 203, 192, 0.7)";
+          ctx.font = "400 17px 'EB Garamond', serif";
+          fillSpacedText("Office of the Imperial Council", W / 2, 376, 1.5);
+
+          ctx.fillStyle = "#FFFFFF";
+          ctx.font = "italic 400 32px 'EB Garamond', serif";
+          ctx.fillText("Founder’s Week & The Imperial Gala", W / 2, 446);
+        }
+
+        // Concise, airy, uncluttered ledger (generous spacing, minimal labels)
+        const leftX = 160;
+        const valX = 352;
+        const rightEdge = W - 160;
         const textMaxW = rightEdge - valX;
+
+        const defaultName = isGold ? "Council Officer" : (isMaroon ? "Event Participant" : "Student");
         const rows = [
-          ["Status:", "Confirmed — Joining"],
-          ["Reference:", state.rsvp.ref],
-          ["Participant:", state.rsvp.name || "Averonian Delegate"],
-          ["College:", state.rsvp.college || "Averon Vale Imperial University"],
-          ["Role:", state.rsvp.role || "General Participant"],
-          ["Recorded:", state.rsvp.time]
+          ["Status", "Confirmed"],
+          ["Reference", state.rsvp.ref],
+          ["Name", state.rsvp.name || defaultName],
+          ["College", state.rsvp.college || "Averon Vale Imperial University"],
+          ["Role", roleLabel],
+          ["Recorded", state.rsvp.time]
         ];
 
         const rowLayouts = rows.map(function (pair, idx) {
           ctx.font = idx === 3
-            ? "400 20px 'Plus Jakarta Sans', sans-serif"
-            : "500 21px 'Plus Jakarta Sans', sans-serif";
+            ? "400 19px 'Plus Jakarta Sans', sans-serif"
+            : ((isGold || isMaroon) && (idx === 0 || idx === 1 || idx === 4) ? "600 21px 'Plus Jakarta Sans', sans-serif" : "500 20.5px 'Plus Jakarta Sans', sans-serif");
           const words = String(pair[1]).split(" ");
           const lines = [];
           let line = "";
@@ -3071,55 +3134,73 @@
             }
           }
           if (line) lines.push(line);
-          return { label: pair[0], lines: lines, font: ctx.font, isRef: idx === 1 };
+          return { label: pair[0], lines: lines, font: ctx.font, focal: idx === 0 || idx === 1 || idx === 4 };
         });
 
-        const lineH = 29;
-        let ry = 562;
+        const topRule = isGold ? "rgba(222, 186, 110, 0.42)" : (isMaroon ? "rgba(176, 38, 72, 0.45)" : "rgba(229, 223, 213, 0.16)");
+        const midRule = isGold ? "rgba(222, 186, 110, 0.16)" : (isMaroon ? "rgba(176, 38, 72, 0.22)" : "rgba(255, 255, 255, 0.07)");
+        const labelColor = isGold ? "#C5A059" : (isMaroon ? "#DF8EA3" : "rgba(205, 198, 188, 0.65)");
+        const focalColor = isGold ? "#F8E5B5" : (isMaroon ? "#FAD4DE" : "#FFFFFF");
+        const valColor = isGold ? "#FFFBF2" : "#FFFFFF";
+
+        const lineH = 28;
+        let ry = 566;
         rowLayouts.forEach(function (item, idx) {
-          // Subtle top hairline for clean editorial alignment
           if (idx === 0) {
-            ctx.fillStyle = "rgba(197, 160, 89, 0.22)";
-            ctx.fillRect(leftX, ry - 32, rightEdge - leftX, 1);
+            ctx.fillStyle = topRule;
+            ctx.fillRect(leftX, ry - 34, rightEdge - leftX, 1);
           }
 
           ctx.textAlign = "left";
-          ctx.fillStyle = "rgba(197, 160, 89, 0.88)";
-          ctx.font = "600 13.5px 'Plus Jakarta Sans', sans-serif";
+          ctx.fillStyle = labelColor;
+          ctx.font = "600 12px 'Plus Jakarta Sans', sans-serif";
           ctx.fillText(item.label.toUpperCase(), leftX, ry);
 
-          ctx.fillStyle = item.isRef ? "#F6E6BF" : "#FFFFFF";
+          ctx.fillStyle = item.focal ? focalColor : valColor;
           ctx.font = item.font;
           item.lines.forEach(function (ln, li) {
             ctx.fillText(ln, valX, ry + li * lineH);
           });
 
           const step = Math.max(66, item.lines.length * lineH + 38);
-          ctx.fillStyle = idx === rowLayouts.length - 1
-            ? "rgba(197, 160, 89, 0.22)"
-            : "rgba(255, 255, 255, 0.08)";
+          ctx.fillStyle = idx === rowLayouts.length - 1 ? topRule : midRule;
           ctx.fillRect(leftX, ry + step - 34, rightEdge - leftX, 1);
           ry += step;
         });
 
-        // Calm Mandatory Planning Briefing block
-        const briefY = Math.max(1042, ry + 56);
+        // Clean, spacious bottom schedule — minimal text!
+        const briefY = Math.max(1062, ry + 62);
         ctx.textAlign = "center";
-        ctx.fillStyle = "#C5A059";
-        ctx.font = "500 20px 'EB Garamond', Georgia, serif";
-        fillSpacedText("Mandatory Planning Briefing", W / 2, briefY, 1.8);
 
-        ctx.fillStyle = "#FFFFFF";
-        ctx.font = "500 29px 'Bodoni Moda', Georgia, serif";
-        fillSpacedText("Tuesday  ·  10:00 AM  ·  Imperial Hall", W / 2, briefY + 44, 0.6);
+        if (isGold) {
+          ctx.fillStyle = "#F8E5B5";
+          ctx.font = "500 25px 'Bodoni Moda', serif";
+          fillSpacedText("Tuesday  ·  10:00 AM  ·  Imperial Hall", W / 2, briefY, 0.5);
 
-        ctx.fillStyle = "rgba(232, 207, 150, 0.54)";
-        ctx.font = "italic 400 15.5px 'EB Garamond', Georgia, serif";
-        ctx.fillText("Ad Maiora — Toward Greater Things.", W / 2, Math.min(H - 122, briefY + 102));
+          ctx.fillStyle = "rgba(222, 186, 110, 0.72)";
+          ctx.font = "400 14px 'Plus Jakarta Sans', sans-serif";
+          fillSpacedText("Student Meeting  ·  Friday  ·  10:00 AM", W / 2, briefY + 42, 0.6);
+        } else if (isMaroon) {
+          ctx.fillStyle = "#E08CA2";
+          ctx.font = "500 13px 'Plus Jakarta Sans', sans-serif";
+          fillSpacedText("MANDATORY MEETING", W / 2, briefY - 26, 2.2);
 
-        ctx.fillStyle = "rgba(229, 223, 213, 0.3)";
+          ctx.fillStyle = "#FFFFFF";
+          ctx.font = "500 26px 'EB Garamond', serif";
+          fillSpacedText("Friday  ·  10:00 AM  ·  Imperial Hall", W / 2, briefY + 14, 0.6);
+        } else {
+          ctx.fillStyle = "rgba(210, 203, 192, 0.66)";
+          ctx.font = "500 13px 'Plus Jakarta Sans', sans-serif";
+          fillSpacedText("MANDATORY MEETING", W / 2, briefY - 26, 2.2);
+
+          ctx.fillStyle = "#FFFFFF";
+          ctx.font = "500 26px 'EB Garamond', serif";
+          fillSpacedText("Friday  ·  10:00 AM  ·  Imperial Hall", W / 2, briefY + 14, 0.6);
+        }
+
+        ctx.fillStyle = isGold ? "rgba(232, 207, 150, 0.34)" : (isMaroon ? "rgba(224, 140, 162, 0.36)" : "rgba(229, 223, 213, 0.28)");
         ctx.font = "400 10.5px 'Plus Jakarta Sans', sans-serif";
-        fillSpacedText("website by: aev | @aevamour", W / 2, H - 86, 0.6);
+        fillSpacedText("website by: aev | @aevamour", W / 2, H - 88, 0.6);
 
         try {
           latestPassDataUrl = passCanvas.toDataURL("image/png");
@@ -3134,7 +3215,7 @@
 
       /* Native Save to Photos / Album (iOS Share Sheet -> Save Image + Desktop Blob Download) */
       async function saveToPhotos() {
-        const blob = latestPassBlob || await renderConfirmationPass();
+        const blob = latestPassBlob || (activeRenderPromise ? await activeRenderPromise : await renderConfirmationPass());
         const filename = (state.rsvp ? state.rsvp.ref : "AVIU-Confirmation") + ".png";
 
         if (blob && typeof File === "function") {
@@ -3199,7 +3280,6 @@
           day: "numeric",
           year: "numeric"
         });
-        headerTimestamp.textContent = shortDate + " \u00b7 Official Notice";
         senderDateLabel.textContent = shortDate;
         detailsDateText.textContent = now.toLocaleDateString("en-US", {
           weekday: "short",
@@ -3243,54 +3323,83 @@
 
       replayPopupBtn.addEventListener("click", triggerNotificationPopup);
 
-      /* Scroll-Reveal */
+      /* Scroll-Reveal — unmistakably smooth editorial appearance as each next block enters view */
       const revealEls = Array.from(document.querySelectorAll(".reveal"));
       let revealObserver = null;
+      let revealRafPending = false;
+      let lockHideTimer = null;
+
+      function revealVisibleInViewport() {
+        const vh = window.innerHeight || document.documentElement.clientHeight || 800;
+        const triggerLine = vh * 0.88;
+        revealEls.forEach(function (el) {
+          if (el.classList.contains("is-visible")) return;
+          const rect = el.getBoundingClientRect();
+          if (rect.top <= triggerLine && rect.bottom >= 0) {
+            el.classList.add("is-visible");
+            if (revealObserver) revealObserver.unobserve(el);
+          }
+        });
+      }
 
       function initScrollReveal() {
         if (revealObserver) revealObserver.disconnect();
         revealEls.forEach(function (el) { el.classList.remove("is-visible"); });
 
-        if (!("IntersectionObserver" in window)) {
-          revealEls.forEach(function (el) { el.classList.add("is-visible"); });
-          return;
+        if ("IntersectionObserver" in window) {
+          revealObserver = new IntersectionObserver(function (entries) {
+            entries.forEach(function (entry) {
+              if (entry.isIntersecting) {
+                entry.target.classList.add("is-visible");
+                revealObserver.unobserve(entry.target);
+              }
+            });
+          }, {
+            rootMargin: "0px 0px -14% 0px",
+            threshold: 0.12
+          });
+          revealEls.forEach(function (el) { revealObserver.observe(el); });
         }
 
-        revealObserver = new IntersectionObserver(function (entries) {
-          entries.forEach(function (entry) {
-            if (entry.isIntersecting) {
-              entry.target.classList.add("is-visible");
-              revealObserver.unobserve(entry.target);
-            }
-          });
-        }, {
-          rootMargin: "0px 0px -8% 0px",
-          threshold: 0.08
-        });
-
-        revealEls.forEach(function (el) { revealObserver.observe(el); });
+        requestAnimationFrame(revealVisibleInViewport);
       }
 
       function updateReadProgress() {
         const scrollTop = window.scrollY || document.documentElement.scrollTop;
         const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
         readProgress.style.width = Math.min(100, Math.max(0, (scrollTop / maxScroll) * 100)).toFixed(2) + "%";
+        if (!revealRafPending && emailApp.classList.contains("is-open")) {
+          revealRafPending = true;
+          requestAnimationFrame(function () {
+            revealVisibleInViewport();
+            revealRafPending = false;
+          });
+        }
       }
       window.addEventListener("scroll", updateReadProgress, { passive: true });
 
       /* Transitions */
       function openEmail() {
+        clearTimeout(lockHideTimer);
         lockGlyph.classList.add("is-unlocked");
         lockscreen.classList.add("is-hidden");
         body.classList.remove("lock-active");
         emailApp.classList.add("is-open");
-        window.scrollTo({ top: 0, behavior: "instant" });
+        window.scrollTo(0, 0);
         updateReadProgress();
-        setTimeout(initScrollReveal, 120);
+        setTimeout(initScrollReveal, 80);
+        lockHideTimer = setTimeout(function () {
+          if (lockscreen.classList.contains("is-hidden")) {
+            lockscreen.style.display = "none";
+          }
+        }, 680);
       }
 
       function returnToLockscreen() {
+        clearTimeout(lockHideTimer);
         closeModal();
+        lockscreen.style.display = "flex";
+        void lockscreen.offsetWidth;
         emailApp.classList.remove("is-open");
         lockscreen.classList.remove("is-hidden");
         body.classList.add("lock-active");
@@ -3325,9 +3434,6 @@
         showToast(state.starred ? "Memorandum starred" : "Star removed");
       });
 
-      printToolbarBtn.addEventListener("click", function () { window.print(); });
-      printFooterBtn.addEventListener("click", function () { window.print(); });
-      printReceiptBtn.addEventListener("click", function () { window.print(); });
       saveImageBtn.addEventListener("click", saveToPhotos);
 
       /* College Selection */
@@ -3382,14 +3488,11 @@
 
       function openCompulsoryModal() {
         compulsoryModal.classList.add("is-open");
-        body.classList.add("modal-open");
+        compulsoryModal.scrollTop = 0;
       }
 
       function closeCompulsoryModal() {
         compulsoryModal.classList.remove("is-open");
-        if (!confirmModal.classList.contains("is-open")) {
-          body.classList.remove("modal-open");
-        }
       }
 
       function renderRsvpSummary() {
@@ -3409,23 +3512,33 @@
         summaryRef.textContent = "Reference " + state.rsvp.ref + " \u00b7 " + (state.rsvp.college ? state.rsvp.college : "AVIU");
       }
 
+      function scheduleRenderPass() {
+        if (activeRenderPromise) return activeRenderPromise;
+        activeRenderPromise = new Promise(function (resolve) {
+          requestAnimationFrame(function () {
+            renderConfirmationPass().then(resolve).catch(function () { resolve(null); }).finally(function () {
+              activeRenderPromise = null;
+            });
+          });
+        });
+        return activeRenderPromise;
+      }
+
       function openModal() {
         if (!state.rsvp) return;
         closeCompulsoryModal();
         modalHeading.textContent = "Participation Confirmed";
         inputName.value = state.rsvp.name || "";
         inputCollege.value = state.rsvp.college || state.selectedCollege || "";
-        inputRole.value = state.rsvp.role || "General Participant";
+        inputRole.value = state.rsvp.role || "Student";
+        syncModalTierVisual(inputRole.value);
         confirmModal.classList.add("is-open");
-        body.classList.add("modal-open");
-        renderConfirmationPass();
+        confirmModal.scrollTop = 0;
+        scheduleRenderPass();
       }
 
       function closeModal() {
         confirmModal.classList.remove("is-open");
-        if (!compulsoryModal.classList.contains("is-open")) {
-          body.classList.remove("modal-open");
-        }
       }
 
       function recordRsvp(e) {
@@ -3437,7 +3550,7 @@
           ref: existing.ref || generateRefCode(),
           name: existing.name || "",
           college: state.selectedCollege || existing.college || "",
-          role: existing.role || "General Participant",
+          role: existing.role || "Student",
           time: formatNow()
         };
         rsvpError.classList.remove("is-visible", "is-shaking");
@@ -3490,6 +3603,15 @@
           if (confirmModal.classList.contains("is-open")) closeModal();
           if (compulsoryModal.classList.contains("is-open")) closeCompulsoryModal();
         }
+      });
+
+      inputRole.addEventListener("change", function () {
+        if (!state.rsvp) return;
+        state.rsvp.role = inputRole.value || "Student";
+        state.rsvp.time = formatNow();
+        saveState();
+        syncModalTierVisual(state.rsvp.role);
+        renderConfirmationPass();
       });
 
       togglePersonalizeBtn.addEventListener("click", function () {
