@@ -4,9 +4,9 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>AVIU — Official University Memorandum</title>
-  <meta name="description" content="Averon Vale Imperial University official memorandum for Founder’s Week and The Imperial Gala — Office of the Imperial Council." />
+  <meta name="description" content="Averon Vale Imperial University official memorandum for Founder’s Week and Imperial Gala — Office of the Imperial Council." />
   <meta property="og:title" content="AVIU — Official University Memorandum" />
-  <meta property="og:description" content="Founder’s Week and The Imperial Gala — Official Schedule and College Participation." />
+  <meta property="og:description" content="Founder’s Week and Imperial Gala — Official Schedule and College Participation." />
   <meta property="og:type" content="website" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="theme-color" content="#000000" />
@@ -352,19 +352,55 @@
       font-variant-numeric: tabular-nums;
     }
 
+    .notif-field {
+      font-size: 13px;
+      line-height: 1.36;
+      color: rgba(246, 240, 236, 0.9);
+      margin-top: 2px;
+      display: flex;
+      align-items: baseline;
+      gap: 6px;
+    }
+
+    .notif-k {
+      flex-shrink: 0;
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.03em;
+      color: rgba(212, 175, 106, 0.8);
+    }
+
+    .notif-v {
+      min-width: 0;
+      color: rgba(245, 239, 234, 0.86);
+      font-weight: 500;
+    }
+
+    .notif-v.is-subj {
+      color: #FFFFFF;
+      font-weight: 600;
+    }
+
     .notif-sender {
-      font-size: 14px;
+      font-size: 13.5px;
       font-weight: 600;
       color: #FFFFFF;
-      line-height: 1.3;
+      line-height: 1.32;
+      word-break: break-word;
+    }
+
+    .notif-addr {
+      font-weight: 400;
+      font-size: 11.5px;
+      color: rgba(245, 239, 234, 0.56);
     }
 
     .notif-subject {
-      font-size: 13px;
+      font-size: 12.5px;
       font-weight: 500;
-      color: rgba(245, 238, 234, 0.88);
-      line-height: 1.32;
-      margin-top: 1px;
+      color: rgba(248, 242, 236, 0.9);
+      line-height: 1.38;
+      margin-top: 3px;
     }
 
     .notif-snippet {
@@ -1057,7 +1093,7 @@
       margin-bottom: 8px;
     }
 
-    /* Refined Editorial Pull-Quote for The Vale Gazette */
+    /* Refined Editorial Pull-Quote for Vale Gazette */
     .gazette-callout {
       margin: 26px 0 28px;
       padding: 24px 16px;
@@ -1556,22 +1592,26 @@
     }
 
     .modal-card.is-tier-gold {
-      background: linear-gradient(180deg, #16090A 0%, #090204 42%, #0B0504 100%);
-      border: 1px solid rgba(222, 186, 110, 0.64);
+      background: linear-gradient(180deg, #211608 0%, #140D04 48%, #0E0903 100%);
+      border: none;
       box-shadow:
-        0 42px 110px -10px rgba(0, 0, 0, 0.96),
-        0 0 58px -12px rgba(197, 160, 89, 0.34),
-        inset 0 1px 0 rgba(248, 229, 181, 0.32);
+        0 48px 124px -10px rgba(0, 0, 0, 0.98),
+        0 0 80px -18px rgba(218, 174, 84, 0.34);
     }
 
     .modal-card.is-tier-gold .modal-banner {
-      background: linear-gradient(180deg, rgba(197, 160, 89, 0.2) 0%, rgba(86, 6, 29, 0.26) 56%, transparent 100%);
-      border-bottom: 1px solid rgba(222, 186, 110, 0.24);
+      background: linear-gradient(180deg, rgba(226, 190, 112, 0.16) 0%, transparent 100%);
+      border-bottom: none;
     }
 
     .modal-card.is-tier-gold .modal-heading {
-      color: #F8E5B5;
-      letter-spacing: 0.08em;
+      color: #F7E5BA;
+      letter-spacing: 0.06em;
+    }
+
+    .modal-card.is-tier-gold .pass-preview-img {
+      background: #DFBF76;
+      box-shadow: 0 28px 64px -12px rgba(0, 0, 0, 0.88), 0 0 42px -14px rgba(226, 190, 112, 0.28);
     }
 
     .modal-tier-tag {
@@ -1601,26 +1641,26 @@
     }
 
     .modal-card.is-tier-maroon {
-      background: linear-gradient(180deg, #1E040C 0%, #0A0104 48%, #0C0206 100%);
-      border: 1px solid rgba(155, 28, 64, 0.62);
+      background: linear-gradient(180deg, #24030E 0%, #090104 48%, #0B0105 100%);
+      border: 1px solid rgba(146, 22, 54, 0.7);
       box-shadow:
-        0 40px 104px -12px rgba(0, 0, 0, 0.96),
-        0 0 54px -14px rgba(117, 10, 40, 0.48),
-        inset 0 1px 0 rgba(216, 120, 146, 0.2);
+        0 42px 108px -12px rgba(0, 0, 0, 0.98),
+        0 0 58px -14px rgba(110, 8, 36, 0.56),
+        inset 0 1px 0 rgba(212, 175, 106, 0.16);
     }
 
     .modal-card.is-tier-maroon .modal-banner {
-      background: linear-gradient(180deg, rgba(117, 10, 40, 0.48) 0%, rgba(42, 3, 14, 0.22) 60%, transparent 100%);
-      border-bottom: 1px solid rgba(155, 28, 64, 0.34);
+      background: linear-gradient(180deg, rgba(110, 8, 36, 0.56) 0%, rgba(40, 2, 12, 0.24) 62%, transparent 100%);
+      border-bottom: 1px solid rgba(146, 22, 54, 0.38);
     }
 
     .modal-card.is-tier-maroon .modal-heading {
-      color: #FCE9EE;
+      color: #F7ECEE;
     }
 
     .modal-card.is-tier-maroon .modal-tier-tag {
       display: block;
-      color: #E294A8;
+      color: #D798A6;
     }
 
     .modal-card.is-tier-maroon .modal-personalize-toggle {
@@ -2159,9 +2199,8 @@
               </span>
               <span class="notif-time">now</span>
             </div>
-            <div class="notif-sender">Averon Vale Imperial University</div>
-            <div class="notif-subject">Founder’s Week and The Imperial Gala — Official Schedule</div>
-            <div class="notif-snippet">Office of the Imperial Council · University Memorandum to All College Student Organizations and Averonians.</div>
+            <div class="notif-sender">Office of the Imperial Council <span class="notif-addr">&lt;council@aviu.edu&gt;</span></div>
+            <div class="notif-subject">Founder’s Week and Imperial Gala — Official Schedule and College Participation</div>
           </div>
         </button>
       </div>
@@ -2257,7 +2296,7 @@
                 <dt>Institution</dt>
                 <dd>Averon Vale Imperial University (AVIU)</dd>
                 <dt>Subject</dt>
-                <dd>Founder’s Week and The Imperial Gala — Official Schedule and College Participation</dd>
+                <dd>Founder’s Week and Imperial Gala — Official Schedule and College Participation</dd>
                 <dt>Published</dt>
                 <dd id="detailsDateText">Today at 8:00 AM</dd>
                 <dt>Dispatch</dt>
@@ -2276,11 +2315,11 @@
               <div class="memo-meta-label">TO</div>
               <div class="memo-meta-value">All College Student Organizations and Averonians</div>
               <div class="memo-meta-label">SUBJECT</div>
-              <div class="memo-meta-value is-subject">Founder’s Week and The Imperial Gala — Official Schedule and College Participation</div>
+              <div class="memo-meta-value is-subject">Founder’s Week and Imperial Gala — Official Schedule and College Participation</div>
             </div>
 
             <p class="memo-p drop-cap reveal">
-              The University hereby announces the commencement of preparations for this year’s <strong>Founder’s Week</strong> and <strong>The Imperial Gala</strong>. The four-month celebration shall involve all eight colleges, with each college assigned <em>specific responsibilities</em> in the preparation and conduct of university activities.
+              The University hereby announces the commencement of preparations for this year’s <strong>Founder’s Week</strong> and <strong>Imperial Gala</strong>. The four-month celebration shall involve all eight colleges, with each college assigned <em>specific responsibilities</em> in the preparation and conduct of university activities.
             </p>
 
             <p class="memo-p reveal">
@@ -2312,9 +2351,9 @@
                 </h3>
                 <p class="memo-p" style="margin-bottom:8px;">The following activities shall be held:</p>
                 <ul class="memo-list">
-                  <li><strong>The Inter-College Cup</strong> — Athletic and competitive events among the eight colleges.</li>
+                  <li><strong>Inter-College Cup</strong> — Athletic and competitive events among the eight colleges.</li>
                   <li><strong>Academic Competitions and College Exhibitions</strong> — Academic contests and presentations of student work from the respective colleges.</li>
-                  <li><strong>The Vale Honors Night</strong> — Recognition of outstanding academic, extracurricular, and institutional achievements.</li>
+                  <li><strong>Vale Honors Night</strong> — Recognition of outstanding academic, extracurricular, and institutional achievements.</li>
                 </ul>
               </div>
 
@@ -2322,10 +2361,10 @@
                 <h3 class="schedule-head">
                   <span>MONTH 4</span>
                   <span class="schedule-pipe" aria-hidden="true">|</span>
-                  <span>THE IMPERIAL GALA</span>
+                  <span>IMPERIAL GALA</span>
                 </h3>
                 <ul class="memo-list">
-                  <li><strong>The Founder’s Ball</strong> — The University’s annual formal celebration. <em>Further details, including the program and event arrangements, shall be announced following the joint meetings of the College Student Organization Presidents, their appointed senior representatives, and the Imperial Council.</em></li>
+                  <li><strong>Founder’s Ball</strong> — The University’s annual formal celebration. <em>Further details, including the program and event arrangements, shall be announced following the joint meetings of the College Student Organization Presidents, their appointed senior representatives, and the Imperial Council.</em></li>
                   <li><strong>Imperial Runway</strong> — A fashion presentation organized by the <strong>Imperial College of Arts, Design and Communication (ICADC)</strong>, featuring original collections designed by its students.</li>
                 </ul>
               </div>
@@ -2475,7 +2514,7 @@
 
               <div class="gazette-callout reveal">
                 <p>
-                  The official <strong>Joint Project Pairings and Event Committee assignments</strong> shall be announced by the Imperial Council through <span class="hl">The Vale Gazette on Monday at 8:00 AM.</span>
+                  The official <strong>Joint Project Pairings and Event Committee assignments</strong> shall be announced by the Imperial Council through <span class="hl">Vale Gazette on Monday at 8:00 AM.</span>
                 </p>
               </div>
 
@@ -2514,7 +2553,7 @@
               </div>
 
               <p class="memo-p reveal">
-                All <strong>students</strong> are required to attend the mandatory general student meeting. Confirming your mandatory attendance shall also serve as official confirmation of participation in all <strong>Founder’s Week</strong> and <strong>The Imperial Gala</strong> events.
+                All <strong>students</strong> are required to attend the mandatory general student meeting. Confirming your mandatory attendance shall also serve as official confirmation of participation in all <strong>Founder’s Week</strong> and <strong>Imperial Gala</strong> events.
               </p>
 
               <div class="briefing-group-label reveal">All Students</div>
@@ -2553,10 +2592,9 @@
             </footer>
 
             <!-- INTERACTIVE RSVP: "ARE YOU JOINING?" -->
-            <section class="rsvp-section reveal" id="rsvpSection" aria-labelledby="rsvpHeading">
-              <h2 class="rsvp-title" id="rsvpHeading">Are you joining?</h2>
-              <p class="rsvp-desc" id="rsvpDesc">
-                Confirm your mandatory attendance for the <strong>Friday</strong> general student meeting. This also serves as your official confirmation to participate in all Founder’s Week and The Imperial Gala events.
+            <section class="rsvp-section reveal" id="rsvpSection" aria-label="Attendance Confirmation">
+              <p class="rsvp-desc" id="rsvpDesc" style="margin-top:0;">
+                Confirm your mandatory attendance for the <strong>Friday</strong> general student meeting. This also serves as your official confirmation to participate in all Founder’s Week and Imperial Gala events.
               </p>
 
               <div class="rsvp-btn-group" id="rsvpButtons">
@@ -2570,8 +2608,7 @@
               </div>
 
               <div class="rsvp-error" id="rsvpError" role="alert" aria-live="assertive">
-                <div class="rsvp-error-title">Attendance Is Compulsory</div>
-                <div class="rsvp-error-text">Attendance at the Friday general student meeting is mandatory for all students and confirms your participation in all Founder’s Week and The Imperial Gala events. Presidents, representatives, and Council officers must also attend Tuesday’s briefing. Unable to attend is not permitted.</div>
+                <div class="rsvp-error-text">Declining is not permitted. Please confirm your participation above.</div>
               </div>
 
               <div class="rsvp-confirmed-summary" id="rsvpSummary">
@@ -2633,7 +2670,7 @@
           </svg>
         </button>
         <h2 class="modal-heading" id="modalHeading">Participation Confirmed</h2>
-        <div class="modal-tier-tag" id="modalTierTag">Leadership Edition</div>
+        <div class="modal-tier-tag" id="modalTierTag"></div>
       </div>
 
       <div class="modal-body">
@@ -2705,7 +2742,7 @@
   </div>
 
   <!-- COMPULSORY ATTENDANCE DECREE MODAL -->
-  <div class="modal-backdrop" id="compulsoryModal" role="alertdialog" aria-modal="true" aria-labelledby="compulsoryHeading">
+  <div class="modal-backdrop" id="compulsoryModal" role="alertdialog" aria-modal="true" aria-label="Imperial Council Notice">
     <div class="modal-card compulsory-card">
       <div class="compulsory-banner">
         <button type="button" class="modal-close-x" id="closeCompulsoryBtn" aria-label="Close notice">
@@ -2716,11 +2753,10 @@
         </button>
         <img class="crest-img compulsory-crest" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="" aria-hidden="true" />
         <div class="compulsory-kicker">Imperial Council Notice</div>
-        <h2 class="compulsory-title" id="compulsoryHeading">Attendance Is Compulsory</h2>
       </div>
       <div class="compulsory-body">
         <p class="compulsory-copy">
-          Attendance at the <strong>Friday General Student Meeting</strong> is compulsory for all students and confirms participation in all <strong>Founder’s Week</strong> and <strong>The Imperial Gala</strong> events. Presidents, representatives, and Council officers are also required at the <strong>Tuesday</strong> briefing. Declining is not permitted.
+          Declining is not permitted. Please confirm your participation.
         </p>
         <div class="compulsory-actions">
           <button type="button" class="btn-imperial" id="compulsoryConfirmBtn">
@@ -2733,7 +2769,7 @@
     </div>
   </div>
 
-  <canvas id="passCanvas" width="2160" height="2700" style="display:none;" aria-hidden="true"></canvas>
+  <canvas id="passCanvas" width="3240" height="4050" style="display:none;" aria-hidden="true"></canvas>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
@@ -2855,6 +2891,7 @@
       let latestPassBlob = null;
       let latestPassDataUrl = "";
       let activeRenderPromise = null;
+      let renderSeq = 0;
 
       function canvasToBlobAsync(canvas) {
         return new Promise(function (resolve) {
@@ -2907,8 +2944,8 @@
         card.classList.toggle("is-tier-gold", tier === "gold");
         card.classList.toggle("is-tier-maroon", tier === "maroon");
         if (tier === "gold") {
-          modalHeading.textContent = "Leadership Confirmed";
-          if (modalTierTag) modalTierTag.textContent = "Imperial Gold Edition";
+          modalHeading.textContent = "Event Participation Confirmed";
+          if (modalTierTag) modalTierTag.textContent = "";
         } else if (tier === "maroon") {
           modalHeading.textContent = "Participation Confirmed";
           if (modalTierTag) modalTierTag.textContent = "Event Participation";
@@ -2920,10 +2957,13 @@
 
       async function renderConfirmationPass() {
         if (!state.rsvp) return null;
+        const mySeq = ++renderSeq;
         if (document.fonts && document.fonts.ready) {
           await withTimeout(document.fonts.ready, 700, null);
         }
+        if (mySeq !== renderSeq) return null;
         const crest = await withTimeout(loadCrestPng(), 900, crestImgEl);
+        if (mySeq !== renderSeq) return null;
 
         const roleLabel = state.rsvp.role || "Student";
         const tier = getRoleTier(roleLabel);
@@ -2931,12 +2971,13 @@
         const isMaroon = tier === "maroon";
         syncModalTierVisual(roleLabel);
 
-        const SCALE = 2;
+        const SCALE = 3;
         const W = 1080;
         const H = 1350;
         passCanvas.width = W * SCALE;
         passCanvas.height = H * SCALE;
         const ctx = passCanvas.getContext("2d");
+        if (!ctx) return null;
         ctx.setTransform(SCALE, 0, 0, SCALE, 0, 0);
         ctx.imageSmoothingEnabled = true;
         ctx.imageSmoothingQuality = "high";
@@ -2961,172 +3002,15 @@
           ctx.textAlign = prevAlign;
         }
 
-        if (isGold) {
-          /* TIER 3 — SPECIAL IMPERIAL GOLD EDITION (Higher Positions) */
-          ctx.fillStyle = "#080304";
-          ctx.fillRect(0, 0, W, H);
-
-          const aura = ctx.createRadialGradient(W / 2, 180, 20, W / 2, 260, 760);
-          aura.addColorStop(0, "rgba(197, 160, 89, 0.34)");
-          aura.addColorStop(0.36, "rgba(117, 10, 40, 0.28)");
-          aura.addColorStop(1, "rgba(8, 3, 4, 0)");
-          ctx.fillStyle = aura;
-          ctx.fillRect(0, 0, W, H);
-
-          const sheen = ctx.createLinearGradient(0, 0, W, H);
-          sheen.addColorStop(0, "rgba(248, 229, 181, 0.05)");
-          sheen.addColorStop(0.5, "rgba(197, 160, 89, 0.01)");
-          sheen.addColorStop(1, "rgba(248, 229, 181, 0.05)");
-          ctx.fillStyle = sheen;
-          ctx.fillRect(0, 0, W, H);
-
-          const frameGrad = ctx.createLinearGradient(52, 52, W - 52, H - 52);
-          frameGrad.addColorStop(0, "#F5DFAC");
-          frameGrad.addColorStop(0.5, "#C5A059");
-          frameGrad.addColorStop(1, "#F6E6BF");
-          ctx.strokeStyle = frameGrad;
-          ctx.lineWidth = 1.8;
-          ctx.strokeRect(52, 52, W - 104, H - 104);
-
-          ctx.strokeStyle = "rgba(222, 186, 110, 0.36)";
-          ctx.lineWidth = 0.8;
-          ctx.strokeRect(66, 66, W - 132, H - 132);
-
-          const cs = 20;
-          ctx.strokeStyle = "#F5DFAC";
-          ctx.lineWidth = 1.5;
-          [[52,52,1,1],[W-52,52,-1,1],[52,H-52,1,-1],[W-52,H-52,-1,-1]].forEach(function (c) {
-            ctx.beginPath();
-            ctx.moveTo(c[0], c[1] + c[3] * cs);
-            ctx.lineTo(c[0], c[1]);
-            ctx.lineTo(c[0] + c[2] * cs, c[1]);
-            ctx.stroke();
-          });
-        } else if (isMaroon) {
-          /* TIER 2 — IMPERIAL MAROON / RED EDITION (Event Participation) */
-          const bg = ctx.createLinearGradient(0, 0, 0, H);
-          bg.addColorStop(0, "#2A040F");
-          bg.addColorStop(0.46, "#140207");
-          bg.addColorStop(1, "#060103");
-          ctx.fillStyle = bg;
-          ctx.fillRect(0, 0, W, H);
-
-          const crimson = ctx.createRadialGradient(W / 2, 190, 20, W / 2, 260, 720);
-          crimson.addColorStop(0, "rgba(142, 14, 50, 0.56)");
-          crimson.addColorStop(0.45, "rgba(86, 6, 29, 0.28)");
-          crimson.addColorStop(1, "rgba(6, 1, 3, 0)");
-          ctx.fillStyle = crimson;
-          ctx.fillRect(0, 0, W, H);
-
-          ctx.strokeStyle = "rgba(176, 38, 72, 0.58)";
-          ctx.lineWidth = 1.5;
-          ctx.strokeRect(54, 54, W - 108, H - 108);
-
-          ctx.strokeStyle = "rgba(255, 224, 232, 0.14)";
-          ctx.lineWidth = 0.75;
-          ctx.strokeRect(66, 66, W - 132, H - 132);
-        } else {
-          /* TIER 1 — CLEAN BASIC EDITION (Normal Students) */
-          ctx.fillStyle = "#080708";
-          ctx.fillRect(0, 0, W, H);
-
-          ctx.strokeStyle = "rgba(229, 223, 213, 0.18)";
-          ctx.lineWidth = 1;
-          ctx.strokeRect(58, 58, W - 116, H - 116);
-        }
-
-        ctx.textAlign = "center";
-
-        // Crest
-        if (crest && crest.naturalWidth > 0) {
-          if (isGold) {
-            const halo = ctx.createRadialGradient(W / 2, 218, 10, W / 2, 218, 165);
-            halo.addColorStop(0, "rgba(248, 229, 181, 0.24)");
-            halo.addColorStop(1, "rgba(0, 0, 0, 0)");
-            ctx.fillStyle = halo;
-            ctx.fillRect(W / 2 - 175, 53, 350, 330);
-          } else if (isMaroon) {
-            const halo = ctx.createRadialGradient(W / 2, 218, 10, W / 2, 218, 155);
-            halo.addColorStop(0, "rgba(169, 27, 66, 0.28)");
-            halo.addColorStop(1, "rgba(0, 0, 0, 0)");
-            ctx.fillStyle = halo;
-            ctx.fillRect(W / 2 - 165, 63, 330, 310);
-          }
-
-          const drawH = isGold ? 160 : (isMaroon ? 148 : 136);
-          const drawW = Math.round(drawH * (crest.naturalWidth / crest.naturalHeight));
-          ctx.drawImage(crest, (W - drawW) / 2, 138, drawW, drawH);
-        }
-
-        // Ultra-clean, airy institutional header (zero crowded subtitles)
-        if (isGold) {
-          const titleFoil = ctx.createLinearGradient(220, 340, W - 220, 370);
-          titleFoil.addColorStop(0, "#D9B366");
-          titleFoil.addColorStop(0.5, "#FFF0C8");
-          titleFoil.addColorStop(1, "#C59A4B");
-          ctx.fillStyle = titleFoil;
-          ctx.font = "600 23px 'Bodoni Moda', serif";
-          fillSpacedText("AVERON VALE IMPERIAL UNIVERSITY", W / 2, 360, 4.2);
-
-          ctx.fillStyle = "#DFBC72";
-          ctx.font = "500 18px 'EB Garamond', serif";
-          fillSpacedText("Imperial Leadership", W / 2, 398, 2.2);
-
-          ctx.fillStyle = "#FFF4D6";
-          ctx.font = "italic 400 34px 'EB Garamond', serif";
-          ctx.fillText("Founder’s Week & The Imperial Gala", W / 2, 468);
-        } else if (isMaroon) {
-          ctx.fillStyle = "#FCE9EE";
-          ctx.font = "500 22px 'EB Garamond', serif";
-          fillSpacedText("AVERON VALE IMPERIAL UNIVERSITY", W / 2, 352, 3.8);
-
-          ctx.fillStyle = "#E08CA2";
-          ctx.font = "500 18px 'EB Garamond', serif";
-          fillSpacedText("Event Participant", W / 2, 388, 2.2);
-
-          ctx.fillStyle = "#FFFFFF";
-          ctx.font = "italic 400 33px 'EB Garamond', serif";
-          ctx.fillText("Founder’s Week & The Imperial Gala", W / 2, 458);
-        } else {
-          ctx.fillStyle = "#F2EFE9";
-          ctx.font = "500 21px 'EB Garamond', serif";
-          fillSpacedText("AVERON VALE IMPERIAL UNIVERSITY", W / 2, 342, 3.4);
-
-          ctx.fillStyle = "rgba(210, 203, 192, 0.7)";
-          ctx.font = "400 17px 'EB Garamond', serif";
-          fillSpacedText("Office of the Imperial Council", W / 2, 376, 1.5);
-
-          ctx.fillStyle = "#FFFFFF";
-          ctx.font = "italic 400 32px 'EB Garamond', serif";
-          ctx.fillText("Founder’s Week & The Imperial Gala", W / 2, 446);
-        }
-
-        // Concise, airy, uncluttered ledger (generous spacing, minimal labels)
-        const leftX = 160;
-        const valX = 352;
-        const rightEdge = W - 160;
-        const textMaxW = rightEdge - valX;
-
-        const defaultName = isGold ? "Council Officer" : (isMaroon ? "Event Participant" : "Student");
-        const rows = [
-          ["Status", "Confirmed"],
-          ["Reference", state.rsvp.ref],
-          ["Name", state.rsvp.name || defaultName],
-          ["College", state.rsvp.college || "Averon Vale Imperial University"],
-          ["Role", roleLabel],
-          ["Recorded", state.rsvp.time]
-        ];
-
-        const rowLayouts = rows.map(function (pair, idx) {
-          ctx.font = idx === 3
-            ? "400 19px 'Plus Jakarta Sans', sans-serif"
-            : ((isGold || isMaroon) && (idx === 0 || idx === 1 || idx === 4) ? "600 21px 'Plus Jakarta Sans', sans-serif" : "500 20.5px 'Plus Jakarta Sans', sans-serif");
-          const words = String(pair[1]).split(" ");
+        function wrapTextLines(text, maxW, font) {
+          ctx.font = font;
+          const words = String(text).split(/\s+/).filter(Boolean);
+          if (!words.length) return [""];
           const lines = [];
           let line = "";
           for (let n = 0; n < words.length; n++) {
             const test = line ? line + " " + words[n] : words[n];
-            if (ctx.measureText(test).width > textMaxW && n > 0) {
+            if (ctx.measureText(test).width > maxW && line) {
               lines.push(line);
               line = words[n];
             } else {
@@ -3134,100 +3018,376 @@
             }
           }
           if (line) lines.push(line);
-          return { label: pair[0], lines: lines, font: ctx.font, focal: idx === 0 || idx === 1 || idx === 4 };
-        });
-
-        const topRule = isGold ? "rgba(222, 186, 110, 0.42)" : (isMaroon ? "rgba(176, 38, 72, 0.45)" : "rgba(229, 223, 213, 0.16)");
-        const midRule = isGold ? "rgba(222, 186, 110, 0.16)" : (isMaroon ? "rgba(176, 38, 72, 0.22)" : "rgba(255, 255, 255, 0.07)");
-        const labelColor = isGold ? "#C5A059" : (isMaroon ? "#DF8EA3" : "rgba(205, 198, 188, 0.65)");
-        const focalColor = isGold ? "#F8E5B5" : (isMaroon ? "#FAD4DE" : "#FFFFFF");
-        const valColor = isGold ? "#FFFBF2" : "#FFFFFF";
-
-        const lineH = 28;
-        let ry = 566;
-        rowLayouts.forEach(function (item, idx) {
-          if (idx === 0) {
-            ctx.fillStyle = topRule;
-            ctx.fillRect(leftX, ry - 34, rightEdge - leftX, 1);
-          }
-
-          ctx.textAlign = "left";
-          ctx.fillStyle = labelColor;
-          ctx.font = "600 12px 'Plus Jakarta Sans', sans-serif";
-          ctx.fillText(item.label.toUpperCase(), leftX, ry);
-
-          ctx.fillStyle = item.focal ? focalColor : valColor;
-          ctx.font = item.font;
-          item.lines.forEach(function (ln, li) {
-            ctx.fillText(ln, valX, ry + li * lineH);
-          });
-
-          const step = Math.max(66, item.lines.length * lineH + 38);
-          ctx.fillStyle = idx === rowLayouts.length - 1 ? topRule : midRule;
-          ctx.fillRect(leftX, ry + step - 34, rightEdge - leftX, 1);
-          ry += step;
-        });
-
-        // Clean, spacious bottom schedule — minimal text!
-        const briefY = Math.max(1062, ry + 62);
-        ctx.textAlign = "center";
-
-        if (isGold) {
-          ctx.fillStyle = "#F8E5B5";
-          ctx.font = "500 25px 'Bodoni Moda', serif";
-          fillSpacedText("Tuesday  ·  10:00 AM  ·  Imperial Hall", W / 2, briefY, 0.5);
-
-          ctx.fillStyle = "rgba(222, 186, 110, 0.72)";
-          ctx.font = "400 14px 'Plus Jakarta Sans', sans-serif";
-          fillSpacedText("Student Meeting  ·  Friday  ·  10:00 AM", W / 2, briefY + 42, 0.6);
-        } else if (isMaroon) {
-          ctx.fillStyle = "#E08CA2";
-          ctx.font = "500 13px 'Plus Jakarta Sans', sans-serif";
-          fillSpacedText("MANDATORY MEETING", W / 2, briefY - 26, 2.2);
-
-          ctx.fillStyle = "#FFFFFF";
-          ctx.font = "500 26px 'EB Garamond', serif";
-          fillSpacedText("Friday  ·  10:00 AM  ·  Imperial Hall", W / 2, briefY + 14, 0.6);
-        } else {
-          ctx.fillStyle = "rgba(210, 203, 192, 0.66)";
-          ctx.font = "500 13px 'Plus Jakarta Sans', sans-serif";
-          fillSpacedText("MANDATORY MEETING", W / 2, briefY - 26, 2.2);
-
-          ctx.fillStyle = "#FFFFFF";
-          ctx.font = "500 26px 'EB Garamond', serif";
-          fillSpacedText("Friday  ·  10:00 AM  ·  Imperial Hall", W / 2, briefY + 14, 0.6);
+          return lines;
         }
 
-        ctx.fillStyle = isGold ? "rgba(232, 207, 150, 0.34)" : (isMaroon ? "rgba(224, 140, 162, 0.36)" : "rgba(229, 223, 213, 0.28)");
-        ctx.font = "400 10.5px 'Plus Jakarta Sans', sans-serif";
-        fillSpacedText("website by: aev | @aevamour", W / 2, H - 88, 0.6);
+        if (isGold) {
+          /* TIER 3 — VIP / LEADERS (Borderless Solid Metallic Champagne-Gold & Minimalist Luxury) */
+          const goldCanvas = ctx.createLinearGradient(0, 0, W, H);
+          goldCanvas.addColorStop(0, "#F6E9C7");
+          goldCanvas.addColorStop(0.28, "#E2C37B");
+          goldCanvas.addColorStop(0.54, "#F3E1B3");
+          goldCanvas.addColorStop(0.8, "#CCA04F");
+          goldCanvas.addColorStop(1, "#B58937");
+          ctx.fillStyle = goldCanvas;
+          ctx.fillRect(0, 0, W, H);
+
+          // Soft satin metallic radial sheen
+          const sheenRadial = ctx.createRadialGradient(W / 2, 270, 20, W / 2, 460, 860);
+          sheenRadial.addColorStop(0, "rgba(255, 252, 240, 0.54)");
+          sheenRadial.addColorStop(0.48, "rgba(255, 246, 214, 0.14)");
+          sheenRadial.addColorStop(1, "rgba(86, 54, 10, 0.16)");
+          ctx.fillStyle = sheenRadial;
+          ctx.fillRect(0, 0, W, H);
+
+          // Subtle diagonal silk-foil glint (zero borders, zero clutter)
+          const glint = ctx.createLinearGradient(W * 0.08, 0, W * 0.92, H);
+          glint.addColorStop(0, "rgba(255, 255, 255, 0)");
+          glint.addColorStop(0.38, "rgba(255, 250, 232, 0.08)");
+          glint.addColorStop(0.48, "rgba(255, 253, 244, 0.26)");
+          glint.addColorStop(0.58, "rgba(255, 248, 224, 0.04)");
+          glint.addColorStop(1, "rgba(62, 34, 8, 0.08)");
+          ctx.fillStyle = glint;
+          ctx.fillRect(0, 0, W, H);
+
+          // Royal dark-oxblood signet medallion cradling the bright gold crest
+          const medCx = W / 2;
+          const medCy = 238;
+          const medR = 108;
+
+          ctx.save();
+          ctx.shadowColor = "rgba(42, 16, 8, 0.34)";
+          ctx.shadowBlur = 32;
+          ctx.shadowOffsetY = 12;
+          ctx.beginPath();
+          ctx.arc(medCx, medCy, medR, 0, Math.PI * 2);
+          const medFill = ctx.createRadialGradient(medCx, medCy - 28, 10, medCx, medCy, medR);
+          medFill.addColorStop(0, "#540920");
+          medFill.addColorStop(0.58, "#2B030F");
+          medFill.addColorStop(1, "#160107");
+          ctx.fillStyle = medFill;
+          ctx.fill();
+          ctx.restore();
+
+          if (crest && crest.naturalWidth > 0) {
+            const drawH = 144;
+            const drawW = Math.round(drawH * (crest.naturalWidth / crest.naturalHeight));
+            ctx.drawImage(crest, medCx - drawW / 2, medCy - drawH / 2 - 2, drawW, drawH);
+          }
+
+          ctx.textAlign = "center";
+
+          // Minimal, prestigious institutional mark
+          ctx.fillStyle = "rgba(29, 7, 8, 0.86)";
+          ctx.font = "600 18px 'Bodoni Moda', serif";
+          fillSpacedText("AVERON VALE IMPERIAL UNIVERSITY", W / 2, 412, 4.4);
+
+          ctx.fillStyle = "#56061D";
+          ctx.font = "700 12.5px 'Plus Jakarta Sans', sans-serif";
+          fillSpacedText("EVENT PARTICIPATION CONFIRMED", W / 2, 456, 4.6);
+
+          // Centerpiece holder name with generous luxury whitespace
+          const holderName = state.rsvp.name || "Council Officer";
+          let nameSize = 62;
+          if (holderName.length > 26) nameSize = 42;
+          else if (holderName.length > 18) nameSize = 50;
+          const nameLines = wrapTextLines(holderName, W - 210, "600 " + nameSize + "px 'Bodoni Moda', serif").slice(0, 2);
+          ctx.fillStyle = "#1D0708";
+          ctx.font = "600 " + nameSize + "px 'Bodoni Moda', serif";
+          let curY = nameLines.length > 1 ? 616 : 648;
+          nameLines.forEach(function (ln) {
+            ctx.fillText(ln, W / 2, curY);
+            curY += Math.round(nameSize * 1.18);
+          });
+
+          // Whisper-thin oxblood hairline accent
+          ctx.fillStyle = "rgba(86, 6, 29, 0.42)";
+          ctx.fillRect(W / 2 - 34, curY - Math.round(nameSize * 0.4), 68, 1.4);
+
+          // Concise Role & College
+          let infoY = curY + 26;
+          const roleLines = wrapTextLines(roleLabel, W - 220, "600 27px 'EB Garamond', serif").slice(0, 2);
+          ctx.fillStyle = "#56061D";
+          ctx.font = "600 27px 'EB Garamond', serif";
+          roleLines.forEach(function (ln) {
+            ctx.fillText(ln, W / 2, infoY);
+            infoY += 35;
+          });
+
+          const collegeText = state.rsvp.college || "";
+          if (collegeText) {
+            const collegeLines = wrapTextLines(collegeText, W - 230, "italic 500 21px 'EB Garamond', serif").slice(0, 2);
+            ctx.fillStyle = "rgba(29, 7, 8, 0.72)";
+            ctx.font = "italic 500 21px 'EB Garamond', serif";
+            infoY += 6;
+            collegeLines.forEach(function (ln) {
+              ctx.fillText(ln, W / 2, infoY);
+              infoY += 29;
+            });
+          }
+
+          // Understated reference number
+          ctx.fillStyle = "rgba(42, 14, 12, 0.56)";
+          ctx.font = "600 11.5px 'Plus Jakarta Sans', sans-serif";
+          fillSpacedText(state.rsvp.ref, W / 2, infoY + 34, 2.8);
+
+          // Borderless side-by-side dual-meeting schedule (only a delicate center hairline)
+          const schedY = Math.min(1062, Math.max(996, infoY + 132));
+          ctx.fillStyle = "rgba(86, 6, 29, 0.34)";
+          ctx.fillRect(W / 2 - 0.6, schedY - 34, 1.2, 108);
+
+          const leftCx = W * 0.3;
+          ctx.fillStyle = "#1D0708";
+          ctx.font = "600 34px 'Bodoni Moda', serif";
+          ctx.fillText("Tuesday", leftCx, schedY + 12);
+
+          ctx.fillStyle = "rgba(42, 14, 12, 0.78)";
+          ctx.font = "500 20px 'EB Garamond', serif";
+          ctx.fillText("10:00 AM · Imperial Hall", leftCx, schedY + 52);
+
+          const rightCx = W * 0.7;
+          ctx.fillStyle = "#1D0708";
+          ctx.font = "600 34px 'Bodoni Moda', serif";
+          ctx.fillText("Friday", rightCx, schedY + 12);
+
+          ctx.fillStyle = "rgba(42, 14, 12, 0.78)";
+          ctx.font = "500 20px 'EB Garamond', serif";
+          ctx.fillText("10:00 AM · Imperial Hall", rightCx, schedY + 52);
+
+          // Subtle footer attribution
+          ctx.fillStyle = "rgba(42, 14, 12, 0.42)";
+          ctx.font = "500 10.5px 'Plus Jakarta Sans', sans-serif";
+          fillSpacedText("website by: aev | @aevamour", W / 2, H - 76, 0.8);
+        } else {
+          if (isMaroon) {
+            /* TIER 2 — EVENT PARTICIPATION (Deep Royal Oxblood Maroon & Obsidian) */
+            const bg = ctx.createLinearGradient(0, 0, 0, H);
+            bg.addColorStop(0, "#2E0310");
+            bg.addColorStop(0.44, "#130106");
+            bg.addColorStop(1, "#050102");
+            ctx.fillStyle = bg;
+            ctx.fillRect(0, 0, W, H);
+
+            const crimson = ctx.createRadialGradient(W / 2, 190, 20, W / 2, 260, 760);
+            crimson.addColorStop(0, "rgba(134, 12, 44, 0.62)");
+            crimson.addColorStop(0.44, "rgba(82, 5, 26, 0.34)");
+            crimson.addColorStop(1, "rgba(5, 1, 2, 0)");
+            ctx.fillStyle = crimson;
+            ctx.fillRect(0, 0, W, H);
+
+            const marFrame = ctx.createLinearGradient(54, 54, W - 54, H - 54);
+            marFrame.addColorStop(0, "rgba(196, 52, 86, 0.68)");
+            marFrame.addColorStop(0.5, "rgba(128, 16, 46, 0.62)");
+            marFrame.addColorStop(1, "rgba(212, 175, 106, 0.36)");
+            ctx.strokeStyle = marFrame;
+            ctx.lineWidth = 1.6;
+            ctx.strokeRect(54, 54, W - 108, H - 108);
+
+            ctx.strokeStyle = "rgba(255, 224, 232, 0.14)";
+            ctx.lineWidth = 0.75;
+            ctx.strokeRect(66, 66, W - 132, H - 132);
+          } else {
+            /* TIER 1 — CLEAN BASIC EDITION (Normal Students) */
+            ctx.fillStyle = "#080708";
+            ctx.fillRect(0, 0, W, H);
+
+            ctx.strokeStyle = "rgba(229, 223, 213, 0.18)";
+            ctx.lineWidth = 1;
+            ctx.strokeRect(58, 58, W - 116, H - 116);
+          }
+
+          ctx.textAlign = "center";
+
+          // Crest
+          if (crest && crest.naturalWidth > 0) {
+            if (isMaroon) {
+              const halo = ctx.createRadialGradient(W / 2, 218, 10, W / 2, 218, 155);
+              halo.addColorStop(0, "rgba(169, 27, 66, 0.28)");
+              halo.addColorStop(1, "rgba(0, 0, 0, 0)");
+              ctx.fillStyle = halo;
+              ctx.fillRect(W / 2 - 165, 63, 330, 310);
+            }
+
+            const drawH = isMaroon ? 148 : 136;
+            const drawW = Math.round(drawH * (crest.naturalWidth / crest.naturalHeight));
+            ctx.drawImage(crest, (W - drawW) / 2, 138, drawW, drawH);
+          }
+
+          // Ultra-clean, airy institutional header (zero crowded subtitles)
+          if (isMaroon) {
+            ctx.fillStyle = "#FCE9EE";
+            ctx.font = "500 22px 'EB Garamond', serif";
+            fillSpacedText("AVERON VALE IMPERIAL UNIVERSITY", W / 2, 352, 3.8);
+
+            ctx.fillStyle = "#E08CA2";
+            ctx.font = "500 18px 'EB Garamond', serif";
+            fillSpacedText("Event Participant", W / 2, 388, 2.2);
+
+            ctx.fillStyle = "#FFFFFF";
+            ctx.font = "italic 400 33px 'EB Garamond', serif";
+            ctx.fillText("Founder’s Week & Imperial Gala", W / 2, 458);
+          } else {
+            ctx.fillStyle = "#F2EFE9";
+            ctx.font = "500 21px 'EB Garamond', serif";
+            fillSpacedText("AVERON VALE IMPERIAL UNIVERSITY", W / 2, 342, 3.4);
+
+            ctx.fillStyle = "rgba(210, 203, 192, 0.7)";
+            ctx.font = "400 17px 'EB Garamond', serif";
+            fillSpacedText("Office of the Imperial Council", W / 2, 376, 1.5);
+
+            ctx.fillStyle = "#FFFFFF";
+            ctx.font = "italic 400 32px 'EB Garamond', serif";
+            ctx.fillText("Founder’s Week & Imperial Gala", W / 2, 446);
+          }
+
+          // Concise, airy, uncluttered ledger (generous spacing, minimal labels)
+          const leftX = 160;
+          const valX = 352;
+          const rightEdge = W - 160;
+          const textMaxW = rightEdge - valX;
+
+          const defaultName = isMaroon ? "Event Participant" : "Student";
+          const rows = [
+            ["Status", "Confirmed"],
+            ["Reference", state.rsvp.ref],
+            ["Name", state.rsvp.name || defaultName],
+            ["College", state.rsvp.college || "Averon Vale Imperial University"],
+            ["Role", roleLabel],
+            ["Recorded", state.rsvp.time]
+          ];
+
+          const rowLayouts = rows.map(function (pair, idx) {
+            ctx.font = idx === 3
+              ? "400 19px 'Plus Jakarta Sans', sans-serif"
+              : (isMaroon && (idx === 0 || idx === 1 || idx === 4) ? "600 21px 'Plus Jakarta Sans', sans-serif" : "500 20.5px 'Plus Jakarta Sans', sans-serif");
+            const words = String(pair[1]).split(" ");
+            const lines = [];
+            let line = "";
+            for (let n = 0; n < words.length; n++) {
+              const test = line ? line + " " + words[n] : words[n];
+              if (ctx.measureText(test).width > textMaxW && n > 0) {
+                lines.push(line);
+                line = words[n];
+              } else {
+                line = test;
+              }
+            }
+            if (line) lines.push(line);
+            return { label: pair[0], lines: lines, font: ctx.font, focal: idx === 0 || idx === 1 || idx === 4 };
+          });
+
+          const topRule = isMaroon ? "rgba(176, 38, 72, 0.45)" : "rgba(229, 223, 213, 0.16)";
+          const midRule = isMaroon ? "rgba(176, 38, 72, 0.22)" : "rgba(255, 255, 255, 0.07)";
+          const labelColor = isMaroon ? "#DF8EA3" : "rgba(205, 198, 188, 0.65)";
+          const focalColor = isMaroon ? "#FAD4DE" : "#FFFFFF";
+          const valColor = "#FFFFFF";
+
+          const lineH = 28;
+          let ry = 566;
+          rowLayouts.forEach(function (item, idx) {
+            if (idx === 0) {
+              ctx.fillStyle = topRule;
+              ctx.fillRect(leftX, ry - 34, rightEdge - leftX, 1);
+            }
+
+            ctx.textAlign = "left";
+            ctx.fillStyle = labelColor;
+            ctx.font = "600 12px 'Plus Jakarta Sans', sans-serif";
+            ctx.fillText(item.label.toUpperCase(), leftX, ry);
+
+            ctx.fillStyle = item.focal ? focalColor : valColor;
+            ctx.font = item.font;
+            item.lines.forEach(function (ln, li) {
+              ctx.fillText(ln, valX, ry + li * lineH);
+            });
+
+            const step = Math.max(66, item.lines.length * lineH + 38);
+            ctx.fillStyle = idx === rowLayouts.length - 1 ? topRule : midRule;
+            ctx.fillRect(leftX, ry + step - 34, rightEdge - leftX, 1);
+            ry += step;
+          });
+
+          // Clean, spacious bottom schedule — minimal text!
+          const briefY = Math.max(1062, ry + 62);
+          ctx.textAlign = "center";
+
+          if (isMaroon) {
+            ctx.fillStyle = "#E08CA2";
+            ctx.font = "500 13px 'Plus Jakarta Sans', sans-serif";
+            fillSpacedText("MANDATORY MEETING", W / 2, briefY - 26, 2.2);
+
+            ctx.fillStyle = "#FFFFFF";
+            ctx.font = "500 26px 'EB Garamond', serif";
+            fillSpacedText("Friday  ·  10:00 AM  ·  Imperial Hall", W / 2, briefY + 14, 0.6);
+          } else {
+            ctx.fillStyle = "rgba(210, 203, 192, 0.66)";
+            ctx.font = "500 13px 'Plus Jakarta Sans', sans-serif";
+            fillSpacedText("MANDATORY MEETING", W / 2, briefY - 26, 2.2);
+
+            ctx.fillStyle = "#FFFFFF";
+            ctx.font = "500 26px 'EB Garamond', serif";
+            fillSpacedText("Friday  ·  10:00 AM  ·  Imperial Hall", W / 2, briefY + 14, 0.6);
+          }
+
+          ctx.fillStyle = isMaroon ? "rgba(224, 140, 162, 0.36)" : "rgba(229, 223, 213, 0.28)";
+          ctx.font = "400 10.5px 'Plus Jakarta Sans', sans-serif";
+          fillSpacedText("website by: aev | @aevamour", W / 2, H - 88, 0.6);
+        }
 
         try {
+          const blob = await canvasToBlobAsync(passCanvas);
+          if (mySeq !== renderSeq) return null;
+          latestPassBlob = blob;
           latestPassDataUrl = passCanvas.toDataURL("image/png");
-          passPreviewImg.src = latestPassDataUrl;
-          latestPassBlob = await canvasToBlobAsync(passCanvas);
+          if (latestPassDataUrl) passPreviewImg.src = latestPassDataUrl;
         } catch (err) {
-          latestPassDataUrl = "";
-          latestPassBlob = null;
+          if (mySeq === renderSeq) {
+            latestPassDataUrl = "";
+            latestPassBlob = null;
+          }
         }
         return latestPassBlob;
       }
 
-      /* Native Save to Photos / Album (iOS Share Sheet -> Save Image + Desktop Blob Download) */
+      /* Bulletproof Save to Photos / Gallery (iOS Share Sheet + Android Direct HD Download) */
       async function saveToPhotos() {
         const blob = latestPassBlob || (activeRenderPromise ? await activeRenderPromise : await renderConfirmationPass());
         const filename = (state.rsvp ? state.rsvp.ref : "AVIU-Confirmation") + ".png";
+        const ua = (navigator.userAgent || "").toLowerCase();
+        const isAndroid = /android/.test(ua);
+        const isIOS = /iphone|ipad|ipod/.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
 
+        // Android: direct Blob download is fastest and most reliable across Chrome / Samsung Internet
+        if (isAndroid && blob) {
+          try {
+            const blobUrl = URL.createObjectURL(blob);
+            const a = document.createElement("a");
+            a.href = blobUrl;
+            a.download = filename;
+            a.rel = "noopener";
+            a.style.display = "none";
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            // Keep Blob URL alive long enough for Android Download Manager
+            setTimeout(function () { URL.revokeObjectURL(blobUrl); }, 30000);
+            showToast("Saved! Check Gallery / Downloads — or long-press the card");
+            return;
+          } catch (dlErr) {
+            // Fall through to share sheet fallback below
+          }
+        }
+
+        // iOS (and Android WebView fallback): native Share Sheet -> Save Image
         if (blob && typeof File === "function") {
           const file = new File([blob], filename, { type: "image/png" });
           if (navigator.canShare && navigator.canShare({ files: [file] })) {
             try {
               await navigator.share({
                 files: [file],
-                title: "AVIU Official Confirmation",
-                text: "Averon Vale Imperial University — Official Confirmation"
+                title: "AVIU Official Confirmation"
               });
-              showToast("Choose Save Image to add to your Photos album");
+              showToast(isIOS ? "Choose Save Image to add to Photos" : "Image ready to save");
               return;
             } catch (shareErr) {
               if (shareErr && shareErr.name === "AbortError") {
@@ -3240,11 +3400,13 @@
           const a = document.createElement("a");
           a.href = blobUrl;
           a.download = filename;
+          a.rel = "noopener";
+          a.style.display = "none";
           document.body.appendChild(a);
           a.click();
           document.body.removeChild(a);
-          setTimeout(function () { URL.revokeObjectURL(blobUrl); }, 2000);
-          showToast("Image saved — check your Downloads / Photos");
+          setTimeout(function () { URL.revokeObjectURL(blobUrl); }, 30000);
+          showToast("Image downloaded — check Downloads / Gallery");
           return;
         }
 
@@ -3252,12 +3414,13 @@
           const a = document.createElement("a");
           a.href = latestPassDataUrl;
           a.download = filename;
+          a.rel = "noopener";
           document.body.appendChild(a);
           a.click();
           document.body.removeChild(a);
-          showToast("Image saved");
+          showToast("Saved — or long-press the card to Save Image");
         } else {
-          showToast("Press and hold the card to save to Photos");
+          showToast("Press and hold the card to save");
         }
       }
 
@@ -3513,12 +3676,9 @@
       }
 
       function scheduleRenderPass() {
-        if (activeRenderPromise) return activeRenderPromise;
         activeRenderPromise = new Promise(function (resolve) {
           requestAnimationFrame(function () {
-            renderConfirmationPass().then(resolve).catch(function () { resolve(null); }).finally(function () {
-              activeRenderPromise = null;
-            });
+            renderConfirmationPass().then(resolve).catch(function () { resolve(null); });
           });
         });
         return activeRenderPromise;
@@ -3611,7 +3771,7 @@
         state.rsvp.time = formatNow();
         saveState();
         syncModalTierVisual(state.rsvp.role);
-        renderConfirmationPass();
+        scheduleRenderPass();
       });
 
       togglePersonalizeBtn.addEventListener("click", function () {
